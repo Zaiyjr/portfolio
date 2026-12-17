@@ -1,0 +1,15 @@
+{
+  "language": {
+    "label": "ພາສາ",
+    "lo": "ລາວ",
+    "en": "English"
+  },
+  "site": {
+    "name": "Portfolio",
+    "role": "ນັກພັດທະນາຊອບແວ"
+  },
+  "home": {
+    "title": "ພອດຟໂລລິໂອ",
+    "lead": "ພື້ນຖານ Nuxt 4 ພ້ອມແລ້ວ."
+  }
+}

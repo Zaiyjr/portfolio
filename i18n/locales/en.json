@@ -178,6 +178,19 @@
       "confirmDelete": "Delete this achievement? This cannot be undone.",
       "newTitle": "Add achievement",
       "editTitle": "Edit achievement"
+    },
+    "messages": {
+      "title": "Messages",
+      "lead": "Read and reply to messages from visitors.",
+      "empty": "No messages yet.",
+      "emptyUnread": "No unread messages.",
+      "unread": "Unread",
+      "from": "From",
+      "markRead": "Mark as read",
+      "markUnread": "Mark as unread",
+      "filterLabel": "Filter messages",
+      "filterAll": "All ({count})",
+      "filterUnread": "Unread ({count})"
     }
   }
 }

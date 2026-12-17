@@ -1,0 +1,15 @@
+{
+  "language": {
+    "label": "Language",
+    "lo": "ລາວ",
+    "en": "English"
+  },
+  "site": {
+    "name": "Portfolio",
+    "role": "Software Developer"
+  },
+  "home": {
+    "title": "Portfolio",
+    "lead": "Nuxt 4 foundation is up."
+  }
+}

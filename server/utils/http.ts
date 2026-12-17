@@ -40,3 +40,7 @@ export function parseQuery<S extends z.ZodType>(event: H3Event, schema: S): z.ou
 export async function parseBody<S extends z.ZodType>(event: H3Event, schema: S): Promise<z.output<S>> {
   return parseInput(schema, await readBody(event))
 }
+
+export function parseRouteParams<S extends z.ZodType>(event: H3Event, schema: S): z.output<S> {
+  return parseInput(schema, event.context.params ?? {})
+}

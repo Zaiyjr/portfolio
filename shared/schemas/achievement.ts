@@ -11,6 +11,8 @@ export const achievementInputSchema = z
   })
   .strict()
 
+export type AchievementInput = z.infer<typeof achievementInputSchema>
+
 export const achievementUpdateSchema = z
   .object({
     title: localizedShortTextSchema.optional(),
@@ -21,3 +23,5 @@ export const achievementUpdateSchema = z
   })
   .strict()
   .refine((value) => Object.keys(value).length > 0, 'At least one field is required')
+
+export type AchievementUpdateInput = z.infer<typeof achievementUpdateSchema>

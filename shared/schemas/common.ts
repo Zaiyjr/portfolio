@@ -3,6 +3,14 @@ import { SUPPORTED_LOCALES } from '../utils/localized'
 
 export const localeSchema = z.enum(SUPPORTED_LOCALES)
 
+export const localeQuerySchema = z.object({
+  locale: localeSchema.default('lo'),
+})
+
+export const idParamSchema = z.object({
+  id: z.string().trim().min(1).max(64),
+})
+
 export const slugSchema = z
   .string()
   .trim()

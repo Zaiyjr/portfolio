@@ -16,7 +16,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx server/database/migrate.ts",
     "db:seed": "tsx server/database/seed.ts",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "admin:hash": "tsx scripts/admin-hash.ts"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
@@ -29,6 +30,7 @@
     "@types/three": "^0.187.0",
     "drizzle-orm": "^0.45.4",
     "nuxt": "^4.7.1",
+    "nuxt-auth-utils": "^0.6.5",
     "three": "^0.184.0",
     "vue": "^3.5.47",
     "vue-router": "^5.7.3",

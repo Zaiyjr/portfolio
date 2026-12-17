@@ -4,12 +4,77 @@
     "lo": "ລາວ",
     "en": "English"
   },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "work": "Work",
+    "contact": "Contact"
+  },
   "site": {
     "name": "Portfolio",
     "role": "Software Developer"
   },
   "home": {
     "title": "Portfolio",
-    "lead": "Nuxt 4 foundation is up."
+    "lead": "Software developer who enjoys building web products that are easy to use and dependable.",
+    "eyebrow": "Hello, my name is",
+    "cta": {
+      "work": "See my work",
+      "contact": "Get in touch"
+    },
+    "work": {
+      "label": "Selected work",
+      "title": "Projects I have built",
+      "lead": "A few examples that show how I approach my work.",
+      "empty": "No published projects yet.",
+      "techLabel": "Technologies used",
+      "view": "View details"
+    },
+    "achievements": {
+      "label": "Awards and achievements",
+      "title": "Some highlights"
+    },
+    "contact": {
+      "label": "Contact",
+      "title": "Have a project in mind?",
+      "lead": "Send me a message and I will get back to you as soon as I can.",
+      "cta": "Send a message"
+    }
+  },
+  "work": {
+    "back": "Back to work",
+    "tech": "Technologies used",
+    "gallery": "Project images",
+    "demo": "View live site",
+    "repo": "View code",
+    "contact": "Interested in a project like this?",
+    "contactCta": "Talk to me"
+  },
+  "contact": {
+    "title": "Contact me",
+    "lead": "Have a question or want to work together? Send me a message below.",
+    "direct": {
+      "title": "Direct contact",
+      "email": "Email"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "messageHint": "At least 10 characters",
+      "submit": "Send message",
+      "sending": "Sending..."
+    },
+    "success": "Thank you! Your message has been sent.",
+    "errors": {
+      "invalid": "Please check the form fields.",
+      "field": "Please check this field.",
+      "rateLimited": "Too many messages sent. Please try again later.",
+      "generic": "Could not send your message. Please try again."
+    }
   }
 }

@@ -41,5 +41,5 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
         run: |
           echo "PR title: $TITLE"
-          echo "$TITLE" | grep -Eq '^(feat|fix|chore|ci|docs|test|refactor|release)\([a-z0-9/_-]+\): .+' \
+          echo "$TITLE" | grep -Eq '^(feat|fix|chore|ci|docs|test|refactor|release)(\([a-z0-9/_-]+\))?: .+' \
             || { echo "::error::PR title must follow Conventional Commits, e.g. 'feat(projects): add public API'"; exit 1; }

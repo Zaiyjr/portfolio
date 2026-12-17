@@ -4,6 +4,15 @@
     "lo": "ລາວ",
     "en": "English"
   },
+  "a11y": {
+    "skipToContent": "ຂ້າມໄປຫາເນື້ອຫາຫຼັກ"
+  },
+  "nav": {
+    "label": "ເມນູຫຼັກ",
+    "home": "ໜ້າຫຼັກ",
+    "work": "ຜົນງານ",
+    "contact": "ຕິດຕໍ່"
+  },
   "site": {
     "name": "Portfolio",
     "role": "ນັກພັດທະນາຊອບແວ"

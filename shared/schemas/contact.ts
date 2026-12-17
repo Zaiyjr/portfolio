@@ -13,6 +13,12 @@ export const contactInputSchema = z
   })
   .strict()
 
+export type ContactInput = z.infer<typeof contactInputSchema>
+
+export const messageIdParamSchema = z.object({
+  id: z.string().trim().min(1).max(64),
+})
+
 export const contactMessageUpdateSchema = z
   .object({
     read: z.boolean(),

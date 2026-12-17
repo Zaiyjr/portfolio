@@ -19,6 +19,29 @@
   },
   "home": {
     "title": "Portfolio",
-    "lead": "Nuxt 4 foundation is up."
+    "lead": "Software developer who enjoys building web products that are easy to use and dependable.",
+    "eyebrow": "Hello, my name is",
+    "cta": {
+      "work": "See my work",
+      "contact": "Get in touch"
+    },
+    "work": {
+      "label": "Selected work",
+      "title": "Projects I have built",
+      "lead": "A few examples that show how I approach my work.",
+      "empty": "No published projects yet.",
+      "techLabel": "Technologies used",
+      "view": "View details"
+    },
+    "achievements": {
+      "label": "Awards and achievements",
+      "title": "Some highlights"
+    },
+    "contact": {
+      "label": "Contact",
+      "title": "Have a project in mind?",
+      "lead": "Send me a message and I will get back to you as soon as I can.",
+      "cta": "Send a message"
+    }
   }
 }

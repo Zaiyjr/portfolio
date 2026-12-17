@@ -76,5 +76,121 @@
       "rateLimited": "Too many messages sent. Please try again later.",
       "generic": "Could not send your message. Please try again."
     }
+  },
+  "admin": {
+    "brand": "Site admin",
+    "nav": {
+      "label": "Admin navigation",
+      "dashboard": "Dashboard",
+      "projects": "Projects",
+      "achievements": "Achievements",
+      "profile": "Profile",
+      "messages": "Messages",
+      "viewSite": "View site",
+      "logout": "Log out"
+    },
+    "login": {
+      "title": "Admin sign in",
+      "lead": "Sign in to manage the site content.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "invalid": "Incorrect email or password.",
+      "generic": "Could not sign in. Please try again."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "lead": "Manage content and read messages from visitors.",
+      "projects": "Projects",
+      "published": "{count} published",
+      "achievements": "Achievements",
+      "messages": "Messages",
+      "unread": "{count} unread",
+      "manage": "Manage"
+    },
+    "projects": {
+      "title": "Projects",
+      "lead": "Create, edit and publish your projects.",
+      "new": "New project",
+      "empty": "No projects yet.",
+      "sortOrder": "Order",
+      "updated": "Updated",
+      "edit": "Edit",
+      "delete": "Delete",
+      "deleting": "Deleting...",
+      "confirmDelete": "Delete this project? This cannot be undone.",
+      "newTitle": "Create project",
+      "editTitle": "Edit project",
+      "back": "Back to list",
+      "statusDraft": "Draft",
+      "statusPublished": "Published",
+      "featuredYes": "Featured"
+    },
+    "form": {
+      "lo": "Lao",
+      "en": "English",
+      "fields": {
+        "slug": "Slug (a-z, 0-9, hyphens)",
+        "title": "Title",
+        "category": "Category",
+        "summary": "Summary",
+        "description": "Description",
+        "tech": "Tech (comma separated)",
+        "coverImage": "Cover image (URL or /path)",
+        "gallery": "Gallery images (one per line)",
+        "demoUrl": "Demo URL",
+        "repoUrl": "Repository URL",
+        "year": "Year",
+        "sortOrder": "Order",
+        "featured": "Show as featured project",
+        "status": "Status",
+        "role": "Role",
+        "achievement": "Achievement",
+        "name": "Name",
+        "email": "Email",
+        "headline": "Headline",
+        "bio": "Bio",
+        "githubUrl": "GitHub URL",
+        "linkedinUrl": "LinkedIn URL",
+        "avatarUrl": "Avatar image (URL or /path)"
+      },
+      "save": "Save",
+      "saving": "Saving...",
+      "cancel": "Cancel",
+      "errors": {
+        "slugTaken": "That slug is already in use. Please choose another.",
+        "validation": "Please check the form fields.",
+        "generic": "Something went wrong. Please try again."
+      }
+    },
+    "profile": {
+      "title": "Profile",
+      "lead": "Personal details shown on the home page and footer.",
+      "identity": "Name and email",
+      "lastUpdated": "Last updated: {date}"
+    },
+    "achievements": {
+      "title": "Achievements",
+      "lead": "Add and order awards or highlights.",
+      "new": "New achievement",
+      "empty": "No achievements yet.",
+      "confirmDelete": "Delete this achievement? This cannot be undone.",
+      "newTitle": "Add achievement",
+      "editTitle": "Edit achievement"
+    },
+    "messages": {
+      "title": "Messages",
+      "lead": "Read and reply to messages from visitors.",
+      "empty": "No messages yet.",
+      "emptyUnread": "No unread messages.",
+      "unread": "Unread",
+      "from": "From",
+      "markRead": "Mark as read",
+      "markUnread": "Mark as unread",
+      "filterLabel": "Filter messages",
+      "filterAll": "All ({count})",
+      "filterUnread": "Unread ({count})"
+    }
   }
 }

@@ -24,8 +24,8 @@ const links = computed(() =>
           :to="link.to"
           :lang="link.code"
           :aria-current="link.active ? 'true' : undefined"
-          class="rounded-full px-3 py-1 transition-colors"
-          :class="link.active ? 'bg-black/85 text-white' : 'hover:bg-black/5'"
+          class="rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+          :class="link.active ? 'bg-neutral-950 text-white' : 'hover:bg-neutral-100'"
         >
           {{ link.label }}
         </NuxtLink>

@@ -8,15 +8,12 @@ useSeoMeta({
 </script>
 
 <template>
-  <main class="mx-auto max-w-2xl px-6 py-24">
-    <div class="flex justify-end">
-      <SiteLanguageSwitcher />
-    </div>
-    <h1 class="mt-10 text-4xl font-semibold tracking-tight">
+  <div class="mx-auto max-w-5xl px-6 py-16">
+    <h1 class="text-4xl font-semibold tracking-tight">
       {{ t('home.title') }}
     </h1>
-    <p class="mt-3 text-base opacity-70">
+    <p class="mt-3 max-w-xl text-lg text-neutral-600">
       {{ t('home.lead') }}
     </p>
-  </main>
+  </div>
 </template>

@@ -4,6 +4,15 @@
     "lo": "ລາວ",
     "en": "English"
   },
+  "a11y": {
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "work": "Work",
+    "contact": "Contact"
+  },
   "site": {
     "name": "Portfolio",
     "role": "Software Developer"

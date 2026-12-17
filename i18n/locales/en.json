@@ -76,5 +76,38 @@
       "rateLimited": "Too many messages sent. Please try again later.",
       "generic": "Could not send your message. Please try again."
     }
+  },
+  "admin": {
+    "brand": "Site admin",
+    "nav": {
+      "label": "Admin navigation",
+      "dashboard": "Dashboard",
+      "projects": "Projects",
+      "achievements": "Achievements",
+      "profile": "Profile",
+      "messages": "Messages",
+      "viewSite": "View site",
+      "logout": "Log out"
+    },
+    "login": {
+      "title": "Admin sign in",
+      "lead": "Sign in to manage the site content.",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in...",
+      "invalid": "Incorrect email or password.",
+      "generic": "Could not sign in. Please try again."
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "lead": "Manage content and read messages from visitors.",
+      "projects": "Projects",
+      "published": "{count} published",
+      "achievements": "Achievements",
+      "messages": "Messages",
+      "unread": "{count} unread",
+      "manage": "Manage"
+    }
   }
 }

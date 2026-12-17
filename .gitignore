@@ -1,0 +1,31 @@
+# Nuxt / Vite
+.nuxt
+.output
+.nitro
+.cache
+dist
+.data
+
+# Dependencies
+node_modules
+.pnpm-store
+
+# Local database
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Logs / OS / editor
+logs
+*.log
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json

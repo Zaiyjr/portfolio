@@ -108,6 +108,52 @@
       "messages": "ຂໍ້ຄວາມ",
       "unread": "{count} ຍັງບໍ່ອ່ານ",
       "manage": "ຈັດການ"
+    },
+    "projects": {
+      "title": "ໂຄງການ",
+      "lead": "ສ້າງ, ແກ້ໄຂ ແລະ ເຜີຍແຜ່ໂຄງການຂອງເຈົ້າ.",
+      "new": "ໂຄງການໃໝ່",
+      "empty": "ຍັງບໍ່ມີໂຄງການ.",
+      "sortOrder": "ລຳດັບ",
+      "updated": "ອັບເດດ",
+      "edit": "ແກ້ໄຂ",
+      "delete": "ລຶບ",
+      "deleting": "ກຳລັງລຶບ...",
+      "confirmDelete": "ລຶບໂຄງການນີ້ບໍ? ບໍ່ສາມາດກູ້ຄືນໄດ້.",
+      "newTitle": "ສ້າງໂຄງການໃໝ່",
+      "editTitle": "ແກ້ໄຂໂຄງການ",
+      "back": "ກັບໄປໜ້າລາຍການ",
+      "statusDraft": "ຮ່າງ",
+      "statusPublished": "ເຜີຍແຜ່",
+      "featuredYes": "ຄັດເລືອກ"
+    },
+    "form": {
+      "lo": "ລາວ",
+      "en": "English",
+      "fields": {
+        "slug": "Slug (a-z, 0-9, ຂີດຂີດ)",
+        "title": "ຊື່",
+        "category": "ໝວດ",
+        "summary": "ສະຫຼຸບ",
+        "description": "ລາຍລະອຽດ",
+        "tech": "ເຕັກໂນໂລຊີ (ຄັ່ນດ້ວຍ ,)",
+        "coverImage": "ຮູບປົກ (URL ຫຼື /path)",
+        "gallery": "ຮູບໃນ gallery (ໜຶ່ງແຖວຕໍ່ຮູບ)",
+        "demoUrl": "ລິ້ງ demo",
+        "repoUrl": "ລິ້ງ repo",
+        "year": "ປີ",
+        "sortOrder": "ລຳດັບ",
+        "featured": "ສະແດງເປັນໂຄງການຄັດເລືອກ",
+        "status": "ສະຖານະ"
+      },
+      "save": "ບັນທຶກ",
+      "saving": "ກຳລັງບັນທຶກ...",
+      "cancel": "ຍົກເລີກ",
+      "errors": {
+        "slugTaken": "Slug ນີ້ຖືກໃຊ້ແລ້ວ. ກະລຸນາເລືອກອັນອື່ນ.",
+        "validation": "ກະລຸນາກວດສອບຂໍ້ມູນໃນຟອມຄືນ.",
+        "generic": "ດຳເນີນການບໍ່ສຳເລັດ. ກະລຸນາລອງໃໝ່."
+      }
     }
   }
 }

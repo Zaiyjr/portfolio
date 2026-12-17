@@ -15,8 +15,15 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@nuxt/fonts": "^1.2.2",
+    "@nuxt/icon": "^2.6.5",
+    "@nuxt/image": "^2.2.1",
     "@nuxtjs/i18n": "^10.8.0",
+    "@nuxtjs/seo": "^6.2.1",
+    "@tresjs/nuxt": "^5.10.0",
+    "@types/three": "^0.187.0",
     "nuxt": "^4.7.1",
+    "three": "^0.184.0",
     "vue": "^3.5.47",
     "vue-router": "^5.7.3"
   },

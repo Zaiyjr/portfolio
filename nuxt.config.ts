@@ -36,5 +36,12 @@ export default defineNuxtConfig({
     detectBrowserLanguage: false,
     baseUrl: siteUrl,
   },
+  runtimeConfig: {
+    databaseUrl: '', // NUXT_DATABASE_URL (defaults to file:./data/portfolio.db)
+    databaseAuthToken: '', // NUXT_DATABASE_AUTH_TOKEN
+    sessionPassword: '', // NUXT_SESSION_PASSWORD
+    adminEmail: '', // NUXT_ADMIN_EMAIL
+    adminPasswordHash: '', // NUXT_ADMIN_PASSWORD_HASH
+  },
   typescript: { strict: true },
 })

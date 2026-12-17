@@ -43,5 +43,14 @@
       "lead": "Send me a message and I will get back to you as soon as I can.",
       "cta": "Send a message"
     }
+  },
+  "work": {
+    "back": "Back to work",
+    "tech": "Technologies used",
+    "gallery": "Project images",
+    "demo": "View live site",
+    "repo": "View code",
+    "contact": "Interested in a project like this?",
+    "contactCta": "Talk to me"
   }
 }

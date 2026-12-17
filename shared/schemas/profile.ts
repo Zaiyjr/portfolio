@@ -12,3 +12,5 @@ export const profileUpdateSchema = z
     avatarUrl: imageRefSchema.default(null),
   })
   .strict()
+
+export type ProfileUpdateInput = z.infer<typeof profileUpdateSchema>

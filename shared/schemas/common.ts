@@ -7,6 +7,10 @@ export const localeQuerySchema = z.object({
   locale: localeSchema.default('lo'),
 })
 
+export const idParamSchema = z.object({
+  id: z.string().trim().min(1).max(64),
+})
+
 export const slugSchema = z
   .string()
   .trim()

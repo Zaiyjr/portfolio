@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import type { AchievementRow } from '../../database/schema'
 import { createAchievementsService, toAchievementDto } from './achievements.service'
+import type { AchievementsRepository } from './achievements.repository'
 
 const text = (lo: string, en: string) => ({ lo, en })
 
@@ -28,7 +29,7 @@ describe('achievements service', () => {
   })
 
   it('lists achievements for the requested locale', async () => {
-    const service = createAchievementsService({ list: async () => [row] })
+    const service = createAchievementsService({ list: async () => [row] } as AchievementsRepository)
     await expect(service.listPublic('lo')).resolves.toEqual([
       { id: 'a1', title: 'ແຂ່ງຂັນ Hackathon', role: 'ນັກພັດທະນາ', achievement: 'ອັນດັບ 1', year: 2025, sortOrder: 0 },
     ])

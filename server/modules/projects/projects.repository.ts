@@ -9,6 +9,8 @@ export interface ProjectFilters {
   limit?: number
 }
 
+export type ProjectChanges = Partial<Omit<NewProjectRow, 'id' | 'createdAt'>>
+
 export function createProjectsRepository(db: Database = useDatabase()) {
   return {
     async list(filters: ProjectFilters = {}): Promise<ProjectRow[]> {
@@ -27,6 +29,26 @@ export function createProjectsRepository(db: Database = useDatabase()) {
     async findBySlug(slug: string): Promise<ProjectRow | undefined> {
       const rows = await db.select().from(projects).where(eq(projects.slug, slug)).limit(1)
       return rows[0]
+    },
+
+    async findById(id: string): Promise<ProjectRow | undefined> {
+      const rows = await db.select().from(projects).where(eq(projects.id, id)).limit(1)
+      return rows[0]
+    },
+
+    async create(values: NewProjectRow): Promise<ProjectRow> {
+      const [row] = await db.insert(projects).values(values).returning()
+      return row!
+    },
+
+    async update(id: string, values: ProjectChanges): Promise<ProjectRow | undefined> {
+      const [row] = await db.update(projects).set(values).where(eq(projects.id, id)).returning()
+      return row
+    },
+
+    async remove(id: string): Promise<boolean> {
+      const rows = await db.delete(projects).where(eq(projects.id, id)).returning({ id: projects.id })
+      return rows.length > 0
     },
   }
 }

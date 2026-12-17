@@ -1,6 +1,7 @@
 import { z } from 'zod'
 import {
   imageRefSchema,
+  isImageRef,
   localeSchema,
   localizedShortTextSchema,
   localizedSummarySchema,
@@ -12,7 +13,12 @@ import {
 
 export const projectStatusSchema = z.enum(['draft', 'published'])
 
-const gallerySchema = z.array(imageRefSchema).max(12)
+const galleryImageSchema = z
+  .string()
+  .trim()
+  .max(500)
+  .refine(isImageRef, 'Use a /path or an http(s) URL')
+const gallerySchema = z.array(galleryImageSchema).max(12)
 const techSchema = z.array(z.string().trim().min(1, 'Required').max(40)).max(20)
 const sortOrderSchema = z.number().int().min(0).max(9999)
 
@@ -54,6 +60,9 @@ export const projectUpdateSchema = z
   })
   .strict()
   .refine((value) => Object.keys(value).length > 0, 'At least one field is required')
+
+export type ProjectInput = z.infer<typeof projectInputSchema>
+export type ProjectUpdateInput = z.infer<typeof projectUpdateSchema>
 
 export const projectListQuerySchema = z.object({
   locale: localeSchema.default('lo'),

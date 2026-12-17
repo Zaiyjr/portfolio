@@ -144,7 +144,16 @@
         "year": "Year",
         "sortOrder": "Order",
         "featured": "Show as featured project",
-        "status": "Status"
+        "status": "Status",
+        "role": "Role",
+        "achievement": "Achievement",
+        "name": "Name",
+        "email": "Email",
+        "headline": "Headline",
+        "bio": "Bio",
+        "githubUrl": "GitHub URL",
+        "linkedinUrl": "LinkedIn URL",
+        "avatarUrl": "Avatar image (URL or /path)"
       },
       "save": "Save",
       "saving": "Saving...",
@@ -154,6 +163,21 @@
         "validation": "Please check the form fields.",
         "generic": "Something went wrong. Please try again."
       }
+    },
+    "profile": {
+      "title": "Profile",
+      "lead": "Personal details shown on the home page and footer.",
+      "identity": "Name and email",
+      "lastUpdated": "Last updated: {date}"
+    },
+    "achievements": {
+      "title": "Achievements",
+      "lead": "Add and order awards or highlights.",
+      "new": "New achievement",
+      "empty": "No achievements yet.",
+      "confirmDelete": "Delete this achievement? This cannot be undone.",
+      "newTitle": "Add achievement",
+      "editTitle": "Edit achievement"
     }
   }
 }

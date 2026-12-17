@@ -52,5 +52,29 @@
     "repo": "View code",
     "contact": "Interested in a project like this?",
     "contactCta": "Talk to me"
+  },
+  "contact": {
+    "title": "Contact me",
+    "lead": "Have a question or want to work together? Send me a message below.",
+    "direct": {
+      "title": "Direct contact",
+      "email": "Email"
+    },
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "subject": "Subject",
+      "message": "Message",
+      "messageHint": "At least 10 characters",
+      "submit": "Send message",
+      "sending": "Sending..."
+    },
+    "success": "Thank you! Your message has been sent.",
+    "errors": {
+      "invalid": "Please check the form fields.",
+      "field": "Please check this field.",
+      "rateLimited": "Too many messages sent. Please try again later.",
+      "generic": "Could not send your message. Please try again."
+    }
   }
 }

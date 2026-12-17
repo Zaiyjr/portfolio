@@ -12,7 +12,11 @@
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "lint": "eslint .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "tsx server/database/migrate.ts",
+    "db:seed": "tsx server/database/seed.ts",
+    "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
@@ -37,6 +41,7 @@
     "drizzle-kit": "^0.31.11",
     "eslint": "^10.17.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2",
     "vue-tsc": "^3.4.3"

@@ -74,7 +74,7 @@ useSeoMeta({
         :alt="project.title"
         width="1280"
         height="720"
-        class="aspect-video w-full border border-rule object-cover"
+        class="aspect-video w-full rounded-2xl border border-rule object-cover"
       >
 
       <div

@@ -24,9 +24,6 @@ const form = reactive({
 const pending = ref(false)
 const error = ref('')
 
-const inputClass =
-  'mt-1.5 block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 placeholder:text-neutral-500 focus:border-neutral-950 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950'
-
 async function onSubmit() {
   if (pending.value) return
   pending.value = true
@@ -59,46 +56,46 @@ async function onSubmit() {
     <div
       v-if="error"
       role="alert"
-      class="rounded-md border border-red-700 bg-red-50 px-4 py-3 text-sm text-red-900"
+      class="border border-danger bg-danger-soft px-4 py-3 text-sm text-danger"
     >
       {{ error }}
     </div>
 
-    <section class="grid gap-5 rounded-lg border border-neutral-200 bg-white p-6 sm:grid-cols-2">
+    <section class="card grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
       <div>
-        <label for="achievement-title-lo" class="block text-sm font-medium">{{ t('admin.form.fields.title') }} ({{ t('admin.form.lo') }})</label>
-        <input id="achievement-title-lo" v-model="form.titleLo" name="titleLo" type="text" required maxlength="160" :class="inputClass">
+        <label for="achievement-title-lo" class="field-label">{{ t('admin.form.fields.title') }} ({{ t('admin.form.lo') }})</label>
+        <input id="achievement-title-lo" v-model="form.titleLo" name="titleLo" type="text" required maxlength="160" class="field-input mt-1.5">
       </div>
       <div>
-        <label for="achievement-title-en" class="block text-sm font-medium">{{ t('admin.form.fields.title') }} ({{ t('admin.form.en') }})</label>
-        <input id="achievement-title-en" v-model="form.titleEn" name="titleEn" type="text" required maxlength="160" :class="inputClass">
-      </div>
-
-      <div>
-        <label for="achievement-role-lo" class="block text-sm font-medium">{{ t('admin.form.fields.role') }} ({{ t('admin.form.lo') }})</label>
-        <input id="achievement-role-lo" v-model="form.roleLo" name="roleLo" type="text" required maxlength="160" :class="inputClass">
-      </div>
-      <div>
-        <label for="achievement-role-en" class="block text-sm font-medium">{{ t('admin.form.fields.role') }} ({{ t('admin.form.en') }})</label>
-        <input id="achievement-role-en" v-model="form.roleEn" name="roleEn" type="text" required maxlength="160" :class="inputClass">
+        <label for="achievement-title-en" class="field-label">{{ t('admin.form.fields.title') }} ({{ t('admin.form.en') }})</label>
+        <input id="achievement-title-en" v-model="form.titleEn" name="titleEn" type="text" required maxlength="160" class="field-input mt-1.5">
       </div>
 
       <div>
-        <label for="achievement-text-lo" class="block text-sm font-medium">{{ t('admin.form.fields.achievement') }} ({{ t('admin.form.lo') }})</label>
-        <textarea id="achievement-text-lo" v-model="form.achievementLo" name="achievementLo" rows="3" required maxlength="160" :class="inputClass" />
+        <label for="achievement-role-lo" class="field-label">{{ t('admin.form.fields.role') }} ({{ t('admin.form.lo') }})</label>
+        <input id="achievement-role-lo" v-model="form.roleLo" name="roleLo" type="text" required maxlength="160" class="field-input mt-1.5">
       </div>
       <div>
-        <label for="achievement-text-en" class="block text-sm font-medium">{{ t('admin.form.fields.achievement') }} ({{ t('admin.form.en') }})</label>
-        <textarea id="achievement-text-en" v-model="form.achievementEn" name="achievementEn" rows="3" required maxlength="160" :class="inputClass" />
+        <label for="achievement-role-en" class="field-label">{{ t('admin.form.fields.role') }} ({{ t('admin.form.en') }})</label>
+        <input id="achievement-role-en" v-model="form.roleEn" name="roleEn" type="text" required maxlength="160" class="field-input mt-1.5">
       </div>
 
       <div>
-        <label for="achievement-year" class="block text-sm font-medium">{{ t('admin.form.fields.year') }}</label>
-        <input id="achievement-year" v-model="form.year" name="year" type="number" min="1990" max="2100" :class="inputClass">
+        <label for="achievement-text-lo" class="field-label">{{ t('admin.form.fields.achievement') }} ({{ t('admin.form.lo') }})</label>
+        <textarea id="achievement-text-lo" v-model="form.achievementLo" name="achievementLo" rows="3" required maxlength="160" class="field-input mt-1.5" />
       </div>
       <div>
-        <label for="achievement-sort" class="block text-sm font-medium">{{ t('admin.form.fields.sortOrder') }}</label>
-        <input id="achievement-sort" v-model="form.sortOrder" name="sortOrder" type="number" min="0" max="9999" required :class="inputClass">
+        <label for="achievement-text-en" class="field-label">{{ t('admin.form.fields.achievement') }} ({{ t('admin.form.en') }})</label>
+        <textarea id="achievement-text-en" v-model="form.achievementEn" name="achievementEn" rows="3" required maxlength="160" class="field-input mt-1.5" />
+      </div>
+
+      <div>
+        <label for="achievement-year" class="field-label">{{ t('admin.form.fields.year') }}</label>
+        <input id="achievement-year" v-model="form.year" name="year" type="number" min="1990" max="2100" class="field-input mt-1.5">
+      </div>
+      <div>
+        <label for="achievement-sort" class="field-label">{{ t('admin.form.fields.sortOrder') }}</label>
+        <input id="achievement-sort" v-model="form.sortOrder" name="sortOrder" type="number" min="0" max="9999" required class="field-input mt-1.5">
       </div>
     </section>
 
@@ -106,13 +103,13 @@ async function onSubmit() {
       <button
         type="submit"
         :disabled="pending"
-        class="rounded-md bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 disabled:cursor-not-allowed disabled:opacity-60"
+        class="btn btn-primary"
       >
         {{ pending ? t('admin.form.saving') : t('admin.form.save') }}
       </button>
       <button
         type="button"
-        class="rounded-md border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:border-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+        class="btn btn-secondary"
         @click="emit('cancel')"
       >
         {{ t('admin.form.cancel') }}

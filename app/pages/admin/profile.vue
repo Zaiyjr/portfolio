@@ -30,9 +30,6 @@ const pending = ref(false)
 const error = ref('')
 const savedAt = ref(profile.value.updatedAt)
 
-const inputClass =
-  'mt-1.5 block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-sm text-neutral-950 placeholder:text-neutral-500 focus:border-neutral-950 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950'
-
 async function onSubmit() {
   if (pending.value) return
   pending.value = true
@@ -72,73 +69,74 @@ useSeoMeta({ title: () => t('admin.profile.title') })
 <template>
   <div>
     <header class="max-w-2xl">
-      <h1 class="text-3xl font-semibold tracking-tight">{{ t('admin.profile.title') }}</h1>
-      <p class="mt-2 text-neutral-600">{{ t('admin.profile.lead') }}</p>
+      <p class="eyebrow flex items-center gap-3">
+        <span class="text-signal">04</span>
+        <span class="h-px w-8 bg-rule" aria-hidden="true" />
+        <span>{{ t('admin.nav.profile') }}</span>
+      </p>
+      <h1 class="title mt-4">{{ t('admin.profile.title') }}</h1>
+      <p class="mt-3 text-ink-muted">{{ t('admin.profile.lead') }}</p>
     </header>
 
-    <form class="mt-8 max-w-3xl space-y-8" @submit.prevent="onSubmit">
+    <form class="mt-10 max-w-3xl space-y-8" @submit.prevent="onSubmit">
       <div
         v-if="error"
         role="alert"
-        class="rounded-md border border-red-700 bg-red-50 px-4 py-3 text-sm text-red-900"
+        class="border border-danger bg-danger-soft px-4 py-3 text-sm text-danger"
       >
         {{ error }}
       </div>
-      <p v-if="savedAt" role="status" class="text-sm text-neutral-600">
+      <p v-if="savedAt" role="status" class="font-mono text-[11px] uppercase tracking-[0.08em] text-ink-muted">
         {{ t('admin.profile.lastUpdated', { date: formatDate(savedAt) }) }}
       </p>
 
-      <section class="grid gap-5 rounded-lg border border-neutral-200 bg-white p-6 sm:grid-cols-2">
+      <section class="card grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
         <div>
-          <label for="profile-name" class="block text-sm font-medium">{{ t('admin.form.fields.name') }}</label>
-          <input id="profile-name" v-model="form.name" name="name" type="text" required maxlength="120" :class="inputClass">
+          <label for="profile-name" class="field-label">{{ t('admin.form.fields.name') }}</label>
+          <input id="profile-name" v-model="form.name" name="name" type="text" required maxlength="120" class="field-input mt-1.5">
         </div>
         <div>
-          <label for="profile-email" class="block text-sm font-medium">{{ t('admin.form.fields.email') }}</label>
-          <input id="profile-email" v-model="form.email" name="email" type="email" required maxlength="200" :class="inputClass">
-        </div>
-
-        <div>
-          <label for="profile-headline-lo" class="block text-sm font-medium">{{ t('admin.form.fields.headline') }} ({{ t('admin.form.lo') }})</label>
-          <input id="profile-headline-lo" v-model="form.headlineLo" name="headlineLo" type="text" required maxlength="160" :class="inputClass">
-        </div>
-        <div>
-          <label for="profile-headline-en" class="block text-sm font-medium">{{ t('admin.form.fields.headline') }} ({{ t('admin.form.en') }})</label>
-          <input id="profile-headline-en" v-model="form.headlineEn" name="headlineEn" type="text" required maxlength="160" :class="inputClass">
+          <label for="profile-email" class="field-label">{{ t('admin.form.fields.email') }}</label>
+          <input id="profile-email" v-model="form.email" name="email" type="email" required maxlength="200" class="field-input mt-1.5">
         </div>
 
         <div>
-          <label for="profile-bio-lo" class="block text-sm font-medium">{{ t('admin.form.fields.bio') }} ({{ t('admin.form.lo') }})</label>
-          <textarea id="profile-bio-lo" v-model="form.bioLo" name="bioLo" rows="5" required maxlength="5000" :class="inputClass" />
+          <label for="profile-headline-lo" class="field-label">{{ t('admin.form.fields.headline') }} ({{ t('admin.form.lo') }})</label>
+          <input id="profile-headline-lo" v-model="form.headlineLo" name="headlineLo" type="text" required maxlength="160" class="field-input mt-1.5">
         </div>
         <div>
-          <label for="profile-bio-en" class="block text-sm font-medium">{{ t('admin.form.fields.bio') }} ({{ t('admin.form.en') }})</label>
-          <textarea id="profile-bio-en" v-model="form.bioEn" name="bioEn" rows="5" required maxlength="5000" :class="inputClass" />
+          <label for="profile-headline-en" class="field-label">{{ t('admin.form.fields.headline') }} ({{ t('admin.form.en') }})</label>
+          <input id="profile-headline-en" v-model="form.headlineEn" name="headlineEn" type="text" required maxlength="160" class="field-input mt-1.5">
+        </div>
+
+        <div>
+          <label for="profile-bio-lo" class="field-label">{{ t('admin.form.fields.bio') }} ({{ t('admin.form.lo') }})</label>
+          <textarea id="profile-bio-lo" v-model="form.bioLo" name="bioLo" rows="5" required maxlength="5000" class="field-input mt-1.5" />
+        </div>
+        <div>
+          <label for="profile-bio-en" class="field-label">{{ t('admin.form.fields.bio') }} ({{ t('admin.form.en') }})</label>
+          <textarea id="profile-bio-en" v-model="form.bioEn" name="bioEn" rows="5" required maxlength="5000" class="field-input mt-1.5" />
         </div>
       </section>
 
-      <section class="grid gap-5 rounded-lg border border-neutral-200 bg-white p-6 sm:grid-cols-2">
+      <section class="card grid gap-5 p-5 sm:grid-cols-2 sm:p-6">
         <div>
-          <label for="profile-github" class="block text-sm font-medium">{{ t('admin.form.fields.githubUrl') }}</label>
-          <input id="profile-github" v-model="form.githubUrl" name="githubUrl" type="url" placeholder="https://" :class="inputClass">
+          <label for="profile-github" class="field-label">{{ t('admin.form.fields.githubUrl') }}</label>
+          <input id="profile-github" v-model="form.githubUrl" name="githubUrl" type="url" placeholder="https://" class="field-input mt-1.5">
         </div>
         <div>
-          <label for="profile-linkedin" class="block text-sm font-medium">{{ t('admin.form.fields.linkedinUrl') }}</label>
-          <input id="profile-linkedin" v-model="form.linkedinUrl" name="linkedinUrl" type="url" placeholder="https://" :class="inputClass">
+          <label for="profile-linkedin" class="field-label">{{ t('admin.form.fields.linkedinUrl') }}</label>
+          <input id="profile-linkedin" v-model="form.linkedinUrl" name="linkedinUrl" type="url" placeholder="https://" class="field-input mt-1.5">
         </div>
         <div class="sm:col-span-2">
-          <label for="profile-avatar" class="block text-sm font-medium">{{ t('admin.form.fields.avatarUrl') }}</label>
-          <input id="profile-avatar" v-model="form.avatarUrl" name="avatarUrl" type="text" placeholder="/images/avatar.webp" :class="inputClass">
+          <label for="profile-avatar" class="field-label">{{ t('admin.form.fields.avatarUrl') }}</label>
+          <input id="profile-avatar" v-model="form.avatarUrl" name="avatarUrl" type="text" placeholder="/images/avatar.webp" class="field-input mt-1.5">
         </div>
       </section>
 
-      <button
-        type="submit"
-        :disabled="pending"
-        class="rounded-md bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 disabled:cursor-not-allowed disabled:opacity-60"
-      >
+      <UiButton type="submit" :disabled="pending">
         {{ pending ? t('admin.form.saving') : t('admin.form.save') }}
-      </button>
+      </UiButton>
     </form>
   </div>
 </template>

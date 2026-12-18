@@ -40,48 +40,55 @@ useSeoMeta({ title: () => t('admin.achievements.title') })
 
 <template>
   <div>
-    <header class="flex flex-wrap items-end justify-between gap-4">
+    <header class="flex flex-wrap items-end justify-between gap-6">
       <div class="max-w-2xl">
-        <h1 class="text-3xl font-semibold tracking-tight">{{ t('admin.achievements.title') }}</h1>
-        <p class="mt-2 text-neutral-600">{{ t('admin.achievements.lead') }}</p>
+        <p class="eyebrow flex items-center gap-3">
+          <span class="text-signal">03</span>
+          <span class="h-px w-8 bg-rule" aria-hidden="true" />
+          <span>{{ t('admin.nav.achievements') }}</span>
+        </p>
+        <h1 class="title mt-4">{{ t('admin.achievements.title') }}</h1>
+        <p class="mt-3 text-ink-muted">{{ t('admin.achievements.lead') }}</p>
       </div>
-      <NuxtLink
-        :to="localePath('/admin/achievements/new')"
-        class="rounded-md bg-neutral-950 px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-      >
+      <UiButton :to="localePath('/admin/achievements/new')">
         {{ t('admin.achievements.new') }}
-      </NuxtLink>
+        <span class="arrow" aria-hidden="true">&rarr;</span>
+      </UiButton>
     </header>
 
-    <div v-if="error || loadError" role="alert" class="mt-6 rounded-md border border-red-700 bg-red-50 px-4 py-3 text-sm text-red-900">
+    <div v-if="error || loadError" role="alert" class="mt-6 border border-danger bg-danger-soft px-4 py-3 text-sm text-danger">
       {{ error || t('admin.form.errors.generic') }}
     </div>
 
-    <p v-if="achievements.length === 0" class="mt-8 rounded-lg border border-dashed border-neutral-300 bg-white p-8 text-center text-neutral-600">
+    <p v-if="achievements.length === 0" class="mt-10 border border-dashed border-rule bg-surface p-10 text-center text-ink-muted">
       {{ t('admin.achievements.empty') }}
     </p>
 
-    <ul v-else class="mt-8 divide-y divide-neutral-200 rounded-lg border border-neutral-200 bg-white">
-      <li v-for="item in achievements" :key="item.id" class="flex flex-wrap items-center justify-between gap-4 p-5">
+    <ul v-else class="mt-10 divide-y divide-rule border-y border-rule bg-surface">
+      <li v-for="item in achievements" :key="item.id" class="flex flex-wrap items-center justify-between gap-4 px-4 py-5 sm:px-6">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <h2 class="font-semibold tracking-tight">{{ pick(item.title) }}</h2>
-            <span v-if="item.year" class="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium text-neutral-700">{{ item.year }}</span>
+            <h2 class="font-display text-2xl leading-tight">{{ pick(item.title) }}</h2>
+            <UiBadge v-if="item.year">{{ item.year }}</UiBadge>
           </div>
-          <p class="mt-1 text-sm text-neutral-600">{{ pick(item.role) }} &middot; {{ pick(item.achievement) }}</p>
-          <p class="mt-1 text-xs text-neutral-500">{{ t('admin.projects.sortOrder') }} {{ item.sortOrder }}</p>
+          <p class="mt-1.5 text-sm text-ink-muted">
+            {{ pick(item.role) }} &middot; {{ pick(item.achievement) }}
+          </p>
+          <p class="mt-1 font-mono text-[11px] text-ink-subtle">
+            {{ t('admin.projects.sortOrder') }} {{ item.sortOrder }}
+          </p>
         </div>
-        <div class="flex items-center gap-3 text-sm">
+        <div class="flex items-center gap-2">
           <NuxtLink
             :to="localePath(`/admin/achievements/${item.id}`)"
-            class="rounded-md border border-neutral-300 px-3 py-1.5 font-medium hover:border-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+            class="btn btn-secondary min-h-9 px-3 text-xs"
           >
             {{ t('admin.projects.edit') }}
           </NuxtLink>
           <button
             type="button"
             :disabled="deletingId === item.id"
-            class="rounded-md border border-red-300 px-3 py-1.5 font-medium text-red-800 hover:border-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 disabled:opacity-60"
+            class="btn btn-ghost min-h-9 px-3 text-xs text-danger hover:bg-danger-soft focus-visible:outline-danger"
             @click="remove(item)"
           >
             {{ deletingId === item.id ? t('admin.projects.deleting') : t('admin.projects.delete') }}

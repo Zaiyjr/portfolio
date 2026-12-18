@@ -39,6 +39,7 @@
   --signal-strong: var(--signal-700);
   --signal-bright: var(--signal-500);
   --signal-soft: var(--signal-100);
+  --signal-glow: rgba(212, 255, 63, 0.22);
   --danger: var(--danger-700);
   --danger-soft: var(--danger-100);
   --success: var(--success-700);

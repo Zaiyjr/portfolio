@@ -43,7 +43,8 @@ const transformStyle = computed(() => ({
     >
       <img
         :src="heroDev3d"
-        alt="3D isometric full-stack developer workstation"
+        alt=""
+        aria-hidden="true"
         width="1024"
         height="1024"
         loading="eager"

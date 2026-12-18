@@ -9,23 +9,23 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="band-ink">
+  <footer class="border-t border-rule bg-surface">
     <div class="wrap py-14 sm:py-20">
       <div class="grid gap-12 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
-          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-paper-50/60">
+          <p class="eyebrow text-signal">
             {{ t('footer.label') }}
           </p>
-          <p class="mt-4 font-display text-4xl leading-none">
+          <p class="mt-4 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
             {{ profile?.name || t('site.name') }}
           </p>
-          <p class="mt-3 text-sm text-paper-50/70">
+          <p class="mt-3 max-w-md text-sm text-ink-muted">
             {{ profile?.headline || t('site.role') }}
           </p>
           <a
             v-if="profile?.email"
             :href="`mailto:${profile.email}`"
-            class="link mt-6 inline-flex min-h-11 items-center text-sm text-paper-50"
+            class="link mt-6 inline-flex min-h-11 items-center text-sm text-ink"
           >
             {{ profile.email }}
           </a>
@@ -33,22 +33,22 @@ const year = new Date().getFullYear()
 
         <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-paper-50/60">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
               {{ t('footer.site') }}
             </p>
             <ul class="mt-3 space-y-1 text-sm">
               <li>
-                <NuxtLink :to="localePath('/')" class="link-draw inline-flex min-h-11 items-center text-paper-50/85 hover:text-paper-50">
+                <NuxtLink :to="localePath('/')" class="link-draw inline-flex min-h-11 items-center text-ink-muted hover:text-ink">
                   {{ t('nav.home') }}
                 </NuxtLink>
               </li>
               <li>
-                <NuxtLink :to="`${localePath('/')}#work`" class="link-draw inline-flex min-h-11 items-center text-paper-50/85 hover:text-paper-50">
+                <NuxtLink :to="`${localePath('/')}#work`" class="link-draw inline-flex min-h-11 items-center text-ink-muted hover:text-ink">
                   {{ t('nav.work') }}
                 </NuxtLink>
               </li>
               <li>
-                <NuxtLink :to="localePath('/contact')" class="link-draw inline-flex min-h-11 items-center text-paper-50/85 hover:text-paper-50">
+                <NuxtLink :to="localePath('/contact')" class="link-draw inline-flex min-h-11 items-center text-ink-muted hover:text-ink">
                   {{ t('nav.contact') }}
                 </NuxtLink>
               </li>
@@ -56,7 +56,7 @@ const year = new Date().getFullYear()
           </div>
 
           <div>
-            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-paper-50/60">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
               {{ t('footer.elsewhere') }}
             </p>
             <ul class="mt-3 space-y-1 text-sm">
@@ -65,7 +65,7 @@ const year = new Date().getFullYear()
                   :href="profile.githubUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-draw inline-flex min-h-11 items-center text-paper-50/85 hover:text-paper-50"
+                  class="link-draw inline-flex min-h-11 items-center text-ink-muted hover:text-ink"
                 >
                   GitHub
                 </a>
@@ -75,7 +75,7 @@ const year = new Date().getFullYear()
                   :href="profile.linkedinUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-draw inline-flex min-h-11 items-center text-paper-50/85 hover:text-paper-50"
+                  class="link-draw inline-flex min-h-11 items-center text-ink-muted hover:text-ink"
                 >
                   LinkedIn
                 </a>
@@ -84,17 +84,17 @@ const year = new Date().getFullYear()
           </div>
 
           <div class="col-span-2 sm:col-span-1">
-            <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-paper-50/60">
+            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
               {{ t('footer.contact') }}
             </p>
             <ul class="mt-3 space-y-1 text-sm">
               <li v-if="profile?.email">
-                <a :href="`mailto:${profile.email}`" class="link-draw inline-flex min-h-11 items-center text-paper-50/85 hover:text-paper-50">
+                <a :href="`mailto:${profile.email}`" class="link-draw inline-flex min-h-11 items-center text-ink-muted hover:text-ink">
                   {{ t('contact.direct.email') }}
                 </a>
               </li>
               <li>
-                <NuxtLink :to="localePath('/contact')" class="link-draw inline-flex min-h-11 items-center text-paper-50/85 hover:text-paper-50">
+                <NuxtLink :to="localePath('/contact')" class="link-draw inline-flex min-h-11 items-center text-ink-muted hover:text-ink">
                   {{ t('nav.contact') }}
                 </NuxtLink>
               </li>
@@ -103,7 +103,7 @@ const year = new Date().getFullYear()
         </div>
       </div>
 
-      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-paper-50/15 pt-6 text-xs text-paper-50/60">
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6 text-xs text-ink-subtle">
         <p>&copy; {{ year }} {{ profile?.name || t('site.name') }}</p>
         <p>{{ t('footer.builtWith') }}</p>
       </div>

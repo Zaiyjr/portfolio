@@ -42,7 +42,12 @@
       "title": "Have a project in mind?",
       "lead": "Send me a message and I will get back to you as soon as I can.",
       "cta": "Send a message"
-    }
+    },
+    "index": {
+      "label": "Index",
+      "note": "A short index of this page."
+    },
+    "scroll": "Scroll"
   },
   "work": {
     "back": "Back to work",
@@ -192,5 +197,12 @@
       "filterAll": "All ({count})",
       "filterUnread": "Unread ({count})"
     }
+  },
+  "footer": {
+    "label": "Colophon",
+    "site": "Site",
+    "elsewhere": "Elsewhere",
+    "contact": "Contact",
+    "builtWith": "Built with Nuxt 4 · Drizzle · TresJS"
   }
 }

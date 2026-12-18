@@ -8,9 +8,6 @@ const form = reactive({ email: '', password: '' })
 const pending = ref(false)
 const error = ref('')
 
-const fieldClass =
-  'mt-1.5 block w-full rounded-md border border-neutral-300 bg-white px-3 py-2 text-base text-neutral-950 placeholder:text-neutral-500 focus:border-neutral-950 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950'
-
 async function onSubmit() {
   if (pending.value) return
   pending.value = true
@@ -37,64 +34,59 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="rounded-xl border border-neutral-200 bg-white p-8 shadow-sm">
+  <div class="card border-t-2 border-t-ink p-6 sm:p-8">
     <div class="flex items-start justify-between gap-4">
       <div>
-        <p class="text-xs font-medium uppercase tracking-widest text-neutral-600">
+        <p class="eyebrow flex items-center gap-2">
+          <span class="size-1.5 bg-signal" aria-hidden="true" />
           {{ t('admin.brand') }}
         </p>
-        <h1 class="mt-2 text-2xl font-semibold tracking-tight">
-          {{ t('admin.login.title') }}
-        </h1>
+        <h1 class="title mt-3">{{ t('admin.login.title') }}</h1>
       </div>
       <SiteLanguageSwitcher />
     </div>
-    <p class="mt-3 text-sm leading-relaxed text-neutral-600">
+    <p class="mt-3 text-sm leading-relaxed text-ink-muted">
       {{ t('admin.login.lead') }}
     </p>
 
-    <form class="mt-6 space-y-4" @submit.prevent="onSubmit">
+    <form class="mt-6 space-y-5" @submit.prevent="onSubmit">
       <div
         v-if="error"
         role="alert"
-        class="rounded-md border border-red-700 bg-red-50 px-3 py-2 text-sm text-red-900"
+        class="border border-danger bg-danger-soft px-4 py-3 text-sm text-danger"
       >
         {{ error }}
       </div>
 
-      <div>
-        <label for="login-email" class="block text-sm font-medium">{{ t('admin.login.email') }}</label>
-        <input
-          id="login-email"
-          v-model="form.email"
-          name="email"
-          type="email"
-          autocomplete="username"
-          required
-          :class="fieldClass"
-        >
-      </div>
+      <UiInput
+        id="login-email"
+        v-model="form.email"
+        :label="t('admin.login.email')"
+        type="email"
+        autocomplete="username"
+        required
+      />
 
-      <div>
-        <label for="login-password" class="block text-sm font-medium">{{ t('admin.login.password') }}</label>
-        <input
-          id="login-password"
-          v-model="form.password"
-          name="password"
-          type="password"
-          autocomplete="current-password"
-          required
-          :class="fieldClass"
-        >
-      </div>
+      <UiInput
+        id="login-password"
+        v-model="form.password"
+        :label="t('admin.login.password')"
+        type="password"
+        autocomplete="current-password"
+        required
+      />
 
-      <button
-        type="submit"
-        :disabled="pending"
-        class="w-full rounded-md bg-neutral-950 px-4 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 disabled:cursor-not-allowed disabled:opacity-60"
-      >
+      <UiButton type="submit" :disabled="pending" class="w-full">
         {{ pending ? t('admin.login.submitting') : t('admin.login.submit') }}
-      </button>
+      </UiButton>
     </form>
+
+    <NuxtLink
+      :to="localePath('/')"
+      class="link-draw mt-6 inline-flex min-h-11 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.1em] text-ink-muted hover:text-ink"
+    >
+      <span aria-hidden="true">&larr;</span>
+      {{ t('admin.nav.viewSite') }}
+    </NuxtLink>
   </div>
 </template>

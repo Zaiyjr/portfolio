@@ -56,20 +56,28 @@ useSeoMeta({ title: () => t('admin.dashboard.title') })
 <template>
   <div>
     <header class="max-w-2xl">
-      <h1 class="text-3xl font-semibold tracking-tight">{{ t('admin.dashboard.title') }}</h1>
-      <p class="mt-2 text-neutral-600">{{ t('admin.dashboard.lead') }}</p>
+      <p class="eyebrow flex items-center gap-3">
+        <span class="text-signal">01</span>
+        <span class="h-px w-8 bg-rule" aria-hidden="true" />
+        <span>{{ t('admin.nav.dashboard') }}</span>
+      </p>
+      <h1 class="title mt-4">{{ t('admin.dashboard.title') }}</h1>
+      <p class="mt-3 text-ink-muted">{{ t('admin.dashboard.lead') }}</p>
     </header>
 
-    <ul class="mt-8 grid gap-4 sm:grid-cols-3">
+    <ul class="mt-10 grid gap-px border-y border-rule bg-rule sm:grid-cols-3">
       <li v-for="card in cards" :key="card.key">
         <NuxtLink
           :to="card.to"
-          class="block h-full rounded-lg border border-neutral-200 bg-white p-6 transition-colors hover:border-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
+          class="group flex h-full flex-col bg-page p-6 transition-colors hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-signal"
         >
-          <p class="text-sm font-medium text-neutral-600">{{ card.title }}</p>
-          <p class="mt-3 text-4xl font-semibold tabular-nums tracking-tight">{{ card.value }}</p>
-          <p class="mt-2 text-sm text-neutral-600">{{ card.detail }}</p>
-          <span class="mt-4 inline-block text-sm font-medium">{{ t('admin.dashboard.manage') }} &rarr;</span>
+          <p class="eyebrow">{{ card.title }}</p>
+          <p class="mt-4 font-display text-6xl leading-none tracking-tight">{{ card.value }}</p>
+          <p class="mt-3 text-sm text-ink-muted">{{ card.detail }}</p>
+          <span class="mt-auto inline-flex items-center gap-2 pt-6 font-mono text-[11px] font-medium uppercase tracking-[0.12em]">
+            {{ t('admin.dashboard.manage') }}
+            <span class="arrow text-signal" aria-hidden="true">&rarr;</span>
+          </span>
         </NuxtLink>
       </li>
     </ul>

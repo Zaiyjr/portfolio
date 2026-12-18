@@ -28,13 +28,16 @@ useSeoMeta({ title: () => t('admin.projects.editTitle') })
   <div v-if="project">
     <NuxtLink
       :to="localePath('/admin/projects')"
-      class="inline-flex rounded-sm text-sm underline underline-offset-4 hover:text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+      class="link-draw inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted hover:text-ink"
     >
-      &larr; {{ t('admin.projects.back') }}
+      <span aria-hidden="true">&larr;</span>
+      {{ t('admin.projects.back') }}
     </NuxtLink>
-    <h1 class="mt-4 text-3xl font-semibold tracking-tight">{{ t('admin.projects.editTitle') }}</h1>
-    <p class="mt-1 text-sm text-neutral-600">/{{ project.slug }}</p>
-    <div class="mt-8">
+    <div class="mt-4 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+      <h1 class="title">{{ t('admin.projects.editTitle') }}</h1>
+      <p class="font-mono text-xs text-ink-muted">/{{ project.slug }}</p>
+    </div>
+    <div class="mt-8 max-w-4xl">
       <AdminProjectForm :initial="project" @saved="onSaved" @cancel="navigateTo(localePath('/admin/projects'))" />
     </div>
   </div>

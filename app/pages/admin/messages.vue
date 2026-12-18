@@ -50,16 +50,25 @@ useSeoMeta({ title: () => t('admin.messages.title') })
 
 <template>
   <div>
-    <header class="flex flex-wrap items-end justify-between gap-4">
+    <header class="flex flex-wrap items-end justify-between gap-6">
       <div class="max-w-2xl">
-        <h1 class="text-3xl font-semibold tracking-tight">{{ t('admin.messages.title') }}</h1>
-        <p class="mt-2 text-neutral-600">{{ t('admin.messages.lead') }}</p>
+        <p class="eyebrow flex items-center gap-3">
+          <span class="text-signal">05</span>
+          <span class="h-px w-8 bg-rule" aria-hidden="true" />
+          <span>{{ t('admin.nav.messages') }}</span>
+        </p>
+        <h1 class="title mt-4">{{ t('admin.messages.title') }}</h1>
+        <p class="mt-3 text-ink-muted">{{ t('admin.messages.lead') }}</p>
       </div>
-      <div class="flex rounded-md border border-neutral-300 bg-white p-1 text-sm" role="group" :aria-label="t('admin.messages.filterLabel')">
+      <div
+        class="flex border border-rule bg-surface p-1"
+        role="group"
+        :aria-label="t('admin.messages.filterLabel')"
+      >
         <button
           type="button"
-          class="rounded px-3 py-1.5 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-          :class="filter === 'all' ? 'bg-neutral-950 text-white' : 'hover:bg-neutral-100'"
+          class="min-h-10 px-3 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+          :class="filter === 'all' ? 'bg-ink text-paper-50' : 'text-ink-muted hover:bg-surface-muted hover:text-ink'"
           :aria-pressed="filter === 'all' ? 'true' : 'false'"
           @click="filter = 'all'"
         >
@@ -67,8 +76,8 @@ useSeoMeta({ title: () => t('admin.messages.title') })
         </button>
         <button
           type="button"
-          class="rounded px-3 py-1.5 font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-          :class="filter === 'unread' ? 'bg-neutral-950 text-white' : 'hover:bg-neutral-100'"
+          class="min-h-10 px-3 font-mono text-[11px] uppercase tracking-[0.08em] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
+          :class="filter === 'unread' ? 'bg-ink text-paper-50' : 'text-ink-muted hover:bg-surface-muted hover:text-ink'"
           :aria-pressed="filter === 'unread' ? 'true' : 'false'"
           @click="filter = 'unread'"
         >
@@ -77,50 +86,50 @@ useSeoMeta({ title: () => t('admin.messages.title') })
       </div>
     </header>
 
-    <div v-if="error || loadError" role="alert" class="mt-6 rounded-md border border-red-700 bg-red-50 px-4 py-3 text-sm text-red-900">
+    <div v-if="error || loadError" role="alert" class="mt-6 border border-danger bg-danger-soft px-4 py-3 text-sm text-danger">
       {{ error || t('admin.form.errors.generic') }}
     </div>
 
-    <p v-if="visibleMessages.length === 0" class="mt-8 rounded-lg border border-dashed border-neutral-300 bg-white p-8 text-center text-neutral-600">
+    <p v-if="visibleMessages.length === 0" class="mt-10 border border-dashed border-rule bg-surface p-10 text-center text-ink-muted">
       {{ filter === 'unread' && messages.length > 0 ? t('admin.messages.emptyUnread') : t('admin.messages.empty') }}
     </p>
 
-    <ul v-else class="mt-8 space-y-4">
+    <ul v-else class="mt-10 space-y-4">
       <li v-for="message in visibleMessages" :key="message.id">
         <article
-          class="rounded-lg border bg-white p-5"
-          :class="message.readAt ? 'border-neutral-200' : 'border-neutral-950'"
+          class="border bg-surface p-5 sm:p-6"
+          :class="message.readAt ? 'border-rule' : 'border-ink'"
         >
           <div class="flex flex-wrap items-start justify-between gap-4">
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <span v-if="!message.readAt" class="rounded-full bg-neutral-950 px-2.5 py-0.5 text-xs font-medium text-white">
+                <UiBadge v-if="!message.readAt" variant="signal">
                   {{ t('admin.messages.unread') }}
-                </span>
-                <span class="rounded-full bg-neutral-100 px-2.5 py-0.5 text-xs font-medium uppercase text-neutral-700">
+                </UiBadge>
+                <UiBadge class="uppercase">
                   {{ message.locale }}
-                </span>
-                <h2 class="font-semibold tracking-tight" :class="message.readAt ? '' : 'font-bold'">
+                </UiBadge>
+                <h2 class="font-display text-2xl leading-tight" :class="message.readAt ? '' : 'font-medium'">
                   {{ message.subject }}
                 </h2>
               </div>
-              <p class="mt-1.5 text-sm text-neutral-600">
+              <p class="mt-2 text-sm text-ink-muted">
                 {{ t('admin.messages.from') }}
-                <span class="font-medium text-neutral-900">{{ message.name }}</span>
-                &lt;<a :href="`mailto:${message.email}?subject=${encodeURIComponent(`Re: ${message.subject}`)}`" class="rounded-sm underline underline-offset-4 hover:text-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950">{{ message.email }}</a>&gt;
+                <span class="font-medium text-ink">{{ message.name }}</span>
+                &lt;<a :href="`mailto:${message.email}?subject=${encodeURIComponent(`Re: ${message.subject}`)}`" class="link">{{ message.email }}</a>&gt;
                 &middot; {{ formatDate(message.createdAt) }}
               </p>
             </div>
             <button
               type="button"
               :disabled="pendingId === message.id"
-              class="shrink-0 rounded-md border border-neutral-300 px-3 py-1.5 text-sm font-medium hover:border-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 disabled:opacity-60"
+              class="btn btn-secondary min-h-9 shrink-0 px-3 text-xs"
               @click="toggleRead(message)"
             >
               {{ message.readAt ? t('admin.messages.markUnread') : t('admin.messages.markRead') }}
             </button>
           </div>
-          <p class="mt-4 whitespace-pre-line text-sm leading-relaxed text-neutral-800">
+          <p class="mt-4 whitespace-pre-line text-sm leading-relaxed text-ink">
             {{ message.message }}
           </p>
         </article>

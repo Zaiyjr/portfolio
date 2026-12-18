@@ -65,6 +65,8 @@
 
 @theme inline {
   --color-page: var(--page);
+  --color-paper-50: var(--paper-50);
+  --color-paper-100: var(--paper-100);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-ink: var(--ink);

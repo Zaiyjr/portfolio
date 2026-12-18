@@ -56,14 +56,16 @@
     "demo": "View live site",
     "repo": "View code",
     "contact": "Interested in a project like this?",
-    "contactCta": "Talk to me"
+    "contactCta": "Talk to me",
+    "overview": "Overview"
   },
   "contact": {
     "title": "Contact me",
     "lead": "Have a question or want to work together? Send me a message below.",
     "direct": {
       "title": "Direct contact",
-      "email": "Email"
+      "email": "Email",
+      "lead": "Prefer email? Reach me directly."
     },
     "form": {
       "name": "Name",

@@ -53,7 +53,7 @@ const year = new Date().getFullYear()
       </div>
 
       <div class="enter enter-2 relative lg:col-span-5">
-        <div class="glass-panel relative aspect-square w-full max-w-[30rem] overflow-hidden lg:ml-auto">
+        <div class="relative aspect-square w-full max-w-[32rem] lg:ml-auto">
           <div
             class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(212,255,63,0.12),transparent_68%)]"
             aria-hidden="true"
@@ -62,7 +62,7 @@ const year = new Date().getFullYear()
             <HomeBrandStage />
             <template #fallback>
               <div class="flex h-full w-full items-center justify-center">
-                <div class="size-40 rounded-full border border-signal/30 bg-signal/5 blur-sm" />
+                <div class="size-40 rounded-full bg-signal/10 blur-2xl" />
               </div>
             </template>
           </ClientOnly>

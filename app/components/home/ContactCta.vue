@@ -10,10 +10,10 @@ const localePath = useLocalePath()
 <template>
   <section class="py-16 sm:py-24">
     <div class="wrap">
-      <div class="band-signal relative overflow-hidden rounded-3xl border border-rule p-8 sm:p-14 lg:p-16">
+      <div class="band-signal relative overflow-hidden rounded-3xl p-8 sm:p-14 lg:p-16">
         <div class="relative z-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
           <div>
-            <div class="inline-flex items-center gap-2 rounded-full border border-signal/25 bg-signal-soft px-3 py-1">
+            <div class="inline-flex items-center gap-2 rounded-full bg-signal-soft px-3 py-1">
               <span class="size-1.5 rounded-full bg-signal" aria-hidden="true" />
               <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-signal">
                 {{ t('home.contact.label') }}

@@ -8,7 +8,7 @@ const localePath = useLocalePath()
 </script>
 
 <template>
-  <section id="work" class="relative scroll-mt-[7rem] border-b border-rule sm:scroll-mt-20">
+  <section id="work" class="relative scroll-mt-[7rem] sm:scroll-mt-20">
     <div class="wrap py-20 sm:py-28">
       <UiSectionHeading
         index="01"
@@ -17,7 +17,7 @@ const localePath = useLocalePath()
         :lead="t('home.work.lead')"
       />
 
-      <p v-if="projects.length === 0" class="mt-12 rounded-2xl border border-rule bg-surface p-8 text-ink-muted">
+      <p v-if="projects.length === 0" class="mt-12 rounded-2xl bg-surface p-8 text-ink-muted">
         {{ t('home.work.empty') }}
       </p>
 
@@ -29,10 +29,10 @@ const localePath = useLocalePath()
         >
           <NuxtLink
             :to="localePath(`/work/${project.slug}`)"
-            class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-rule bg-surface transition-all duration-300 hover:-translate-y-1 hover:border-signal/40 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
+            class="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-surface transition-all duration-300 hover:-translate-y-1 hover:bg-surface-muted/80 hover:shadow-[0_20px_50px_rgba(0,0,0,0.45)]"
           >
             <!-- Visual preview stage -->
-            <div class="relative aspect-[16/10] w-full overflow-hidden border-b border-rule bg-surface-muted">
+            <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface-muted">
               <img
                 v-if="project.coverImage"
                 :src="project.coverImage"

@@ -7,7 +7,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section v-if="achievements.length > 0" id="achievements" class="scroll-mt-[7rem] border-b border-rule sm:scroll-mt-20">
+  <section v-if="achievements.length > 0" id="achievements" class="scroll-mt-[7rem] sm:scroll-mt-20">
     <div class="wrap py-20 sm:py-28">
       <UiSectionHeading
         index="02"
@@ -19,7 +19,7 @@ const { t } = useI18n()
         <li
           v-for="item in achievements"
           :key="item.id"
-          class="group flex flex-col rounded-2xl border border-rule bg-surface p-6 transition-all duration-300 hover:border-signal/35 hover:bg-surface-muted/70 sm:p-7"
+          class="group flex flex-col rounded-2xl bg-surface p-6 transition-all duration-300 hover:bg-surface-muted/80 sm:p-7"
         >
           <div class="flex items-center justify-between gap-3">
             <span class="rounded-full border border-signal/25 bg-signal-soft px-3 py-1 font-mono text-xs font-semibold text-signal">

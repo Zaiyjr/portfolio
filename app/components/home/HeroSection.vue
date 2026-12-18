@@ -9,7 +9,7 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <section class="brand-grid-bg relative flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden border-b border-rule">
+  <section class="brand-grid-bg relative flex min-h-[calc(100svh-4.5rem)] flex-col overflow-hidden">
     <!-- Ambient studio glow -->
     <div
       class="pointer-events-none absolute -right-32 top-1/4 size-[34rem] rounded-full bg-signal/10 blur-[130px]"
@@ -22,7 +22,7 @@ const year = new Date().getFullYear()
 
     <div class="wrap relative z-10 grid flex-1 items-center gap-10 py-14 lg:grid-cols-12 lg:gap-8 lg:py-20">
       <div class="lg:col-span-7">
-        <div class="enter inline-flex items-center gap-2.5 rounded-full border border-signal/25 bg-signal-soft px-3.5 py-1.5">
+        <div class="enter inline-flex items-center gap-2.5 rounded-full bg-signal-soft px-3.5 py-1.5">
           <span class="size-2 rounded-full bg-signal shadow-[0_0_10px_#d4ff3f]" aria-hidden="true" />
           <span class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-signal">
             {{ t('home.eyebrow') }}
@@ -70,7 +70,7 @@ const year = new Date().getFullYear()
       </div>
     </div>
 
-    <div class="wrap relative z-10 flex flex-wrap items-center justify-between gap-2 border-t border-rule py-4">
+    <div class="wrap relative z-10 flex flex-wrap items-center justify-between gap-2 py-4">
       <a
         :href="`${localePath('/')}#work`"
         class="group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted transition-colors hover:text-signal"

@@ -9,7 +9,7 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="border-t border-rule bg-surface">
+  <footer class="bg-surface">
     <div class="wrap py-14 sm:py-20">
       <div class="grid gap-12 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
@@ -103,7 +103,7 @@ const year = new Date().getFullYear()
         </div>
       </div>
 
-      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6 text-xs text-ink-subtle">
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 pt-6 text-xs text-ink-subtle">
         <p>&copy; {{ year }} {{ profile?.name || t('site.name') }}</p>
         <p>{{ t('footer.builtWith') }}</p>
       </div>

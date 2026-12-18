@@ -36,12 +36,6 @@ const banner = computed(() => {
   }
 })
 
-const fieldClass = (name: string) =>
-  [
-    'mt-1.5 block w-full rounded-md border bg-white px-3 py-2 text-base text-neutral-950 placeholder:text-neutral-500 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950',
-    fieldErrors.value[name] ? 'border-red-700' : 'border-neutral-300 focus:border-neutral-950',
-  ].join(' ')
-
 async function onSubmit() {
   if (pending.value) return
   pending.value = true
@@ -94,143 +88,97 @@ useSeoMeta({
 </script>
 
 <template>
-  <div class="mx-auto w-full max-w-5xl px-6 py-14 sm:py-20">
-    <header class="max-w-2xl">
-      <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-        {{ t('contact.title') }}
-      </h1>
-      <p class="mt-4 text-lg leading-relaxed text-neutral-600">
-        {{ t('contact.lead') }}
-      </p>
+  <div>
+    <header class="border-b border-rule">
+      <div class="wrap py-12 sm:py-16">
+        <p class="eyebrow flex items-center gap-3">
+          <span class="text-signal">03</span>
+          <span class="h-px w-8 bg-rule" aria-hidden="true" />
+          <span>{{ t('nav.contact') }}</span>
+        </p>
+        <h1 class="display mt-5">{{ t('contact.title') }}</h1>
+        <p class="lead mt-6 max-w-2xl text-ink-muted">{{ t('contact.lead') }}</p>
+      </div>
     </header>
 
-    <div class="mt-12 grid gap-12 md:grid-cols-[1fr_18rem]">
-      <form class="space-y-5" novalidate @submit.prevent="onSubmit">
+    <div class="wrap grid gap-12 py-12 sm:py-16 md:grid-cols-[minmax(0,1fr)_20rem] md:gap-16">
+      <form class="space-y-6" novalidate @submit.prevent="onSubmit">
         <div
           v-if="banner"
           role="status"
           aria-live="polite"
-          class="rounded-md border px-4 py-3 text-sm"
-          :class="banner.tone === 'success' ? 'border-green-700 bg-green-50 text-green-900' : 'border-red-700 bg-red-50 text-red-900'"
+          class="border px-4 py-3 text-sm"
+          :class="banner.tone === 'success' ? 'border-success bg-success-soft text-success' : 'border-danger bg-danger-soft text-danger'"
         >
           {{ banner.text }}
         </div>
 
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label for="contact-name" class="block text-sm font-medium">
-              {{ t('contact.form.name') }}
-            </label>
-            <input
-              id="contact-name"
-              v-model="form.name"
-              name="name"
-              type="text"
-              autocomplete="name"
-              required
-              minlength="2"
-              maxlength="80"
-              :aria-invalid="fieldErrors.name ? 'true' : undefined"
-              :aria-describedby="fieldErrors.name ? 'contact-name-error' : undefined"
-              :class="fieldClass('name')"
-            >
-            <p v-if="fieldErrors.name" id="contact-name-error" class="mt-1.5 text-sm text-red-800">
-              {{ fieldErrors.name }}
-            </p>
-          </div>
-
-          <div>
-            <label for="contact-email" class="block text-sm font-medium">
-              {{ t('contact.form.email') }}
-            </label>
-            <input
-              id="contact-email"
-              v-model="form.email"
-              name="email"
-              type="email"
-              autocomplete="email"
-              required
-              maxlength="200"
-              :aria-invalid="fieldErrors.email ? 'true' : undefined"
-              :aria-describedby="fieldErrors.email ? 'contact-email-error' : undefined"
-              :class="fieldClass('email')"
-            >
-            <p v-if="fieldErrors.email" id="contact-email-error" class="mt-1.5 text-sm text-red-800">
-              {{ fieldErrors.email }}
-            </p>
-          </div>
-        </div>
-
-        <div>
-          <label for="contact-subject" class="block text-sm font-medium">
-            {{ t('contact.form.subject') }}
-          </label>
-          <input
-            id="contact-subject"
-            v-model="form.subject"
-            name="subject"
-            type="text"
+        <div class="grid gap-6 sm:grid-cols-2">
+          <UiInput
+            id="contact-name"
+            v-model="form.name"
+            :label="t('contact.form.name')"
+            :error="fieldErrors.name"
+            autocomplete="name"
             required
-            minlength="2"
-            maxlength="120"
-            :aria-invalid="fieldErrors.subject ? 'true' : undefined"
-            :aria-describedby="fieldErrors.subject ? 'contact-subject-error' : undefined"
-            :class="fieldClass('subject')"
-          >
-          <p v-if="fieldErrors.subject" id="contact-subject-error" class="mt-1.5 text-sm text-red-800">
-            {{ fieldErrors.subject }}
-          </p>
-        </div>
-
-        <div>
-          <label for="contact-message" class="block text-sm font-medium">
-            {{ t('contact.form.message') }}
-          </label>
-          <textarea
-            id="contact-message"
-            v-model="form.message"
-            name="message"
-            rows="6"
-            required
-            minlength="10"
-            maxlength="2000"
-            aria-describedby="contact-message-hint"
-            :aria-invalid="fieldErrors.message ? 'true' : undefined"
-            :class="fieldClass('message')"
+            :minlength="2"
+            :maxlength="80"
           />
-          <p id="contact-message-hint" class="mt-1.5 text-sm text-neutral-600">
-            {{ t('contact.form.messageHint') }}
-          </p>
-          <p v-if="fieldErrors.message" class="mt-1.5 text-sm text-red-800">
-            {{ fieldErrors.message }}
-          </p>
+          <UiInput
+            id="contact-email"
+            v-model="form.email"
+            :label="t('contact.form.email')"
+            type="email"
+            :error="fieldErrors.email"
+            autocomplete="email"
+            required
+            :maxlength="200"
+          />
         </div>
+
+        <UiInput
+          id="contact-subject"
+          v-model="form.subject"
+          :label="t('contact.form.subject')"
+          :error="fieldErrors.subject"
+          required
+          :minlength="2"
+          :maxlength="120"
+        />
+
+        <UiTextarea
+          id="contact-message"
+          v-model="form.message"
+          :label="t('contact.form.message')"
+          :hint="t('contact.form.messageHint')"
+          :error="fieldErrors.message"
+          :rows="6"
+          required
+          :minlength="10"
+          :maxlength="2000"
+        />
 
         <div class="hidden" aria-hidden="true">
           <label for="contact-website">Website</label>
           <input id="contact-website" v-model="form.website" name="website" type="text" tabindex="-1" autocomplete="off">
         </div>
 
-        <button
-          type="submit"
-          :disabled="pending"
-          class="rounded-md bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950 disabled:cursor-not-allowed disabled:opacity-60"
-        >
+        <UiButton type="submit" :disabled="pending">
           {{ pending ? t('contact.form.sending') : t('contact.form.submit') }}
-        </button>
+          <span v-if="!pending" class="arrow" aria-hidden="true">&rarr;</span>
+        </UiButton>
       </form>
 
-      <aside>
-        <h2 class="text-sm font-medium uppercase tracking-widest text-neutral-600">
-          {{ t('contact.direct.title') }}
-        </h2>
-        <ul class="mt-4 space-y-3 text-sm">
+      <aside class="border-t border-rule pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+        <h2 class="eyebrow">{{ t('contact.direct.title') }}</h2>
+        <p class="mt-4 text-sm leading-relaxed text-ink-muted">
+          {{ t('contact.direct.lead') }}
+        </p>
+
+        <ul class="mt-6 space-y-4 text-sm">
           <li v-if="profile?.email">
-            <span class="block text-neutral-600">{{ t('contact.direct.email') }}</span>
-            <a
-              :href="`mailto:${profile.email}`"
-              class="rounded-sm font-medium underline underline-offset-4 hover:text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
-            >
+            <span class="eyebrow block">{{ t('contact.direct.email') }}</span>
+            <a :href="`mailto:${profile.email}`" class="link mt-1 inline-flex min-h-11 items-center">
               {{ profile.email }}
             </a>
           </li>
@@ -239,9 +187,9 @@ useSeoMeta({
               :href="profile.githubUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-sm font-medium underline underline-offset-4 hover:text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+              class="link-draw inline-flex min-h-11 items-center"
             >
-              GitHub
+              GitHub <span class="ml-1 text-ink-subtle" aria-hidden="true">&nearr;</span>
             </a>
           </li>
           <li v-if="profile?.linkedinUrl">
@@ -249,16 +197,13 @@ useSeoMeta({
               :href="profile.linkedinUrl"
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-sm font-medium underline underline-offset-4 hover:text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
+              class="link-draw inline-flex min-h-11 items-center"
             >
-              LinkedIn
+              LinkedIn <span class="ml-1 text-ink-subtle" aria-hidden="true">&nearr;</span>
             </a>
           </li>
           <li v-if="!profile?.email && !profile?.githubUrl && !profile?.linkedinUrl">
-            <NuxtLink
-              :to="localePath('/')"
-              class="rounded-sm underline underline-offset-4 hover:text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
-            >
+            <NuxtLink :to="localePath('/')" class="link inline-flex min-h-11 items-center">
               {{ t('nav.home') }}
             </NuxtLink>
           </li>

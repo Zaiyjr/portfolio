@@ -32,107 +32,102 @@ useSeoMeta({
 </script>
 
 <template>
-  <article v-if="project" class="mx-auto w-full max-w-3xl px-6 py-14 sm:py-20">
-    <NuxtLink
-      :to="`${localePath('/')}#work`"
-      class="inline-flex rounded-sm text-sm font-medium underline underline-offset-4 hover:text-neutral-600 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-neutral-950"
-    >
-      &larr; {{ t('work.back') }}
-    </NuxtLink>
+  <article v-if="project">
+    <header class="border-b border-rule">
+      <div class="wrap py-10 sm:py-16">
+        <NuxtLink
+          :to="`${localePath('/')}#work`"
+          class="link-draw inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted hover:text-ink"
+        >
+          <span aria-hidden="true">&larr;</span>
+          {{ t('work.back') }}
+        </NuxtLink>
 
-    <header class="mt-8">
-      <p class="flex flex-wrap items-center gap-x-3 text-xs font-medium uppercase tracking-wider text-neutral-600">
-        <span>{{ project.category }}</span>
-        <span v-if="project.year" aria-hidden="true">&middot;</span>
-        <span v-if="project.year">{{ project.year }}</span>
-      </p>
-      <h1 class="mt-3 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-        {{ project.title }}
-      </h1>
-      <p class="mt-4 text-lg leading-relaxed text-neutral-700">
-        {{ project.summary }}
-      </p>
+        <p class="eyebrow mt-8 flex flex-wrap items-center gap-3">
+          <span class="text-signal">{{ project.category }}</span>
+          <template v-if="project.year">
+            <span class="text-ink-subtle" aria-hidden="true">/</span>
+            <span>{{ project.year }}</span>
+          </template>
+        </p>
+
+        <h1 class="display mt-5 max-w-5xl">{{ project.title }}</h1>
+        <p class="lead mt-6 max-w-2xl text-ink-muted">{{ project.summary }}</p>
+
+        <div v-if="project.demoUrl || project.repoUrl" class="mt-8 flex flex-wrap gap-3">
+          <UiButton v-if="project.demoUrl" :href="project.demoUrl" external>
+            {{ t('work.demo') }}
+            <span aria-hidden="true">&nearr;</span>
+          </UiButton>
+          <UiButton v-if="project.repoUrl" :href="project.repoUrl" external variant="secondary">
+            {{ t('work.repo') }}
+            <span aria-hidden="true">&nearr;</span>
+          </UiButton>
+        </div>
+      </div>
     </header>
 
-    <img
-      v-if="project.coverImage"
-      :src="project.coverImage"
-      :alt="project.title"
-      width="960"
-      height="540"
-      class="mt-10 aspect-video w-full rounded-lg object-cover"
-    >
+    <div class="wrap py-12 sm:py-16">
+      <img
+        v-if="project.coverImage"
+        :src="project.coverImage"
+        :alt="project.title"
+        width="1280"
+        height="720"
+        class="aspect-video w-full border border-rule object-cover"
+      >
 
-    <div v-if="project.tech.length" class="mt-10">
-      <h2 class="text-sm font-medium uppercase tracking-widest text-neutral-600">
-        {{ t('work.tech') }}
-      </h2>
-      <ul class="mt-3 flex flex-wrap gap-2">
-        <li
-          v-for="item in project.tech"
-          :key="item"
-          class="rounded-full border border-neutral-200 px-3 py-1 text-sm text-neutral-800"
+      <div
+        class="mt-12 grid gap-10"
+        :class="project.tech.length ? 'md:grid-cols-[minmax(0,1fr)_16rem]' : ''"
+      >
+        <div v-if="paragraphs.length">
+          <h2 class="eyebrow">{{ t('work.overview') }}</h2>
+          <div class="prose-editorial mt-4 max-w-2xl">
+            <p v-for="(paragraph, index) in paragraphs" :key="index">
+              {{ paragraph }}
+            </p>
+          </div>
+        </div>
+
+        <aside
+          v-if="project.tech.length"
+          class="border-t border-rule pt-6 md:border-l md:border-t-0 md:pl-6 md:pt-0"
         >
-          {{ item }}
-        </li>
-      </ul>
+          <h2 class="eyebrow">{{ t('work.tech') }}</h2>
+          <ul class="mt-4 flex flex-wrap gap-2">
+            <li v-for="item in project.tech" :key="item">
+              <UiBadge>{{ item }}</UiBadge>
+            </li>
+          </ul>
+        </aside>
+      </div>
+
+      <section v-if="project.gallery.length" class="mt-16 border-t border-rule pt-8" :aria-label="t('work.gallery')">
+        <h2 class="eyebrow">{{ t('work.gallery') }}</h2>
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2">
+          <li v-for="(image, index) in project.gallery" :key="image">
+            <img
+              :src="image"
+              :alt="`${project.title} — ${index + 1}`"
+              width="640"
+              height="400"
+              loading="lazy"
+              class="aspect-[8/5] w-full border border-rule object-cover"
+            >
+          </li>
+        </ul>
+      </section>
     </div>
 
-    <div v-if="paragraphs.length" class="mt-10 space-y-5 text-base leading-relaxed text-neutral-800">
-      <p v-for="(paragraph, index) in paragraphs" :key="index">
-        {{ paragraph }}
-      </p>
-    </div>
-
-    <section v-if="project.gallery.length" class="mt-12" :aria-label="t('work.gallery')">
-      <h2 class="text-sm font-medium uppercase tracking-widest text-neutral-600">
-        {{ t('work.gallery') }}
-      </h2>
-      <ul class="mt-4 grid gap-4 sm:grid-cols-2">
-        <li v-for="(image, index) in project.gallery" :key="image">
-          <img
-            :src="image"
-            :alt="`${project.title} — ${index + 1}`"
-            width="640"
-            height="400"
-            loading="lazy"
-            class="aspect-[8/5] w-full rounded-lg border border-neutral-200 object-cover"
-          >
-        </li>
-      </ul>
+    <section class="band-ink">
+      <div class="wrap grid gap-6 py-14 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+        <h2 class="headline max-w-2xl">{{ t('work.contact') }}</h2>
+        <UiButton :to="localePath('/contact')" variant="inverse">
+          {{ t('work.contactCta') }}
+          <span class="arrow" aria-hidden="true">&rarr;</span>
+        </UiButton>
+      </div>
     </section>
-
-    <div v-if="project.demoUrl || project.repoUrl" class="mt-10 flex flex-wrap gap-3">
-      <a
-        v-if="project.demoUrl"
-        :href="project.demoUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="rounded-md bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-      >
-        {{ t('work.demo') }}
-      </a>
-      <a
-        v-if="project.repoUrl"
-        :href="project.repoUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="rounded-md border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:border-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-      >
-        {{ t('work.repo') }}
-      </a>
-    </div>
-
-    <aside class="mt-14 rounded-lg border border-neutral-200 p-6">
-      <h2 class="text-lg font-semibold tracking-tight">
-        {{ t('work.contact') }}
-      </h2>
-      <NuxtLink
-        :to="localePath('/contact')"
-        class="mt-4 inline-flex rounded-md border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:border-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-      >
-        {{ t('work.contactCta') }}
-      </NuxtLink>
-    </aside>
   </article>
 </template>

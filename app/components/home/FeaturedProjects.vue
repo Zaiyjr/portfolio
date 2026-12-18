@@ -5,68 +5,68 @@ defineProps<{ projects: ProjectSummaryDto[] }>()
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+
+function pad(index: number) {
+  return String(index + 1).padStart(2, '0')
+}
 </script>
 
 <template>
-  <section id="work" class="scroll-mt-8 border-t border-neutral-200">
-    <div class="mx-auto w-full max-w-5xl px-6 py-16 sm:py-20">
-      <p class="text-sm font-medium uppercase tracking-widest text-neutral-600">
-        {{ t('home.work.label') }}
-      </p>
-      <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-        {{ t('home.work.title') }}
-      </h2>
-      <p class="mt-3 max-w-xl text-neutral-600">
-        {{ t('home.work.lead') }}
-      </p>
+  <section id="work" class="flex min-h-[calc(100svh-4rem)] scroll-mt-[7rem] flex-col border-b border-rule sm:scroll-mt-20">
+    <div class="wrap flex-1 py-16 sm:py-24">
+      <UiSectionHeading
+        index="01"
+        :label="t('home.work.label')"
+        :title="t('home.work.title')"
+        :lead="t('home.work.lead')"
+      />
 
-      <p v-if="projects.length === 0" class="mt-10 text-neutral-600">
+      <p v-if="projects.length === 0" class="mt-12 border-t border-rule pt-8 text-ink-muted">
         {{ t('home.work.empty') }}
       </p>
 
-      <ul v-else class="mt-10 grid gap-6 sm:grid-cols-2">
-        <li v-for="project in projects" :key="project.id">
-          <article class="group h-full rounded-lg border border-neutral-200 p-6 transition-colors hover:border-neutral-950 focus-within:border-neutral-950">
-            <NuxtLink
-              :to="localePath(`/work/${project.slug}`)"
-              class="flex h-full flex-col rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-            >
+      <ol v-else class="mt-12 border-t border-rule">
+        <li v-for="(project, index) in projects" :key="project.id" class="border-b border-rule">
+          <NuxtLink
+            :to="localePath(`/work/${project.slug}`)"
+            class="group grid gap-4 py-7 sm:grid-cols-[2.5rem_minmax(0,1fr)_auto] sm:items-center sm:gap-6 sm:py-8"
+          >
+            <span class="font-mono text-[10px] text-ink-subtle">{{ pad(index) }}</span>
+
+            <div>
+              <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+                <h3 class="text-2xl font-semibold tracking-tight transition-colors group-hover:text-signal sm:text-3xl">
+                  {{ project.title }}
+                </h3>
+                <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-muted">
+                  {{ project.category }}<template v-if="project.year"> &middot; {{ project.year }}</template>
+                </span>
+              </div>
+              <p class="mt-2 max-w-2xl text-sm leading-relaxed text-ink-muted">
+                {{ project.summary }}
+              </p>
+              <ul v-if="project.tech.length" class="mt-4 flex flex-wrap gap-2" :aria-label="t('home.work.techLabel')">
+                <li v-for="item in project.tech" :key="item">
+                  <UiBadge>{{ item }}</UiBadge>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex items-center justify-between gap-6 sm:justify-end">
               <img
                 v-if="project.coverImage"
                 :src="project.coverImage"
                 alt=""
-                width="640"
-                height="360"
+                width="192"
+                height="128"
                 loading="lazy"
-                class="mb-5 aspect-video w-full rounded-md object-cover"
+                class="hidden h-16 w-24 border border-rule object-cover sm:block"
               >
-              <p class="flex flex-wrap items-center gap-x-3 text-xs font-medium uppercase tracking-wider text-neutral-600">
-                <span>{{ project.category }}</span>
-                <span v-if="project.year" aria-hidden="true">&middot;</span>
-                <span v-if="project.year">{{ project.year }}</span>
-              </p>
-              <h3 class="mt-2 text-xl font-semibold tracking-tight group-hover:underline">
-                {{ project.title }}
-              </h3>
-              <p class="mt-2 flex-1 text-sm leading-relaxed text-neutral-600">
-                {{ project.summary }}
-              </p>
-              <ul v-if="project.tech.length" class="mt-5 flex flex-wrap gap-2" :aria-label="t('home.work.techLabel')">
-                <li
-                  v-for="item in project.tech"
-                  :key="item"
-                  class="rounded-full border border-neutral-200 px-2.5 py-0.5 text-xs text-neutral-700"
-                >
-                  {{ item }}
-                </li>
-              </ul>
-              <span class="mt-5 text-sm font-medium">
-                {{ t('home.work.view') }} &rarr;
-              </span>
-            </NuxtLink>
-          </article>
+              <span class="arrow text-xl text-ink-subtle group-hover:text-signal" aria-hidden="true">&rarr;</span>
+            </div>
+          </NuxtLink>
         </li>
-      </ul>
+      </ol>
     </div>
   </section>
 </template>

@@ -9,6 +9,7 @@ const links = computed(() =>
     return {
       code,
       label,
+      short: code.toUpperCase(),
       to: switchLocalePath(code),
       active: code === locale.value,
     }
@@ -18,16 +19,18 @@ const links = computed(() =>
 
 <template>
   <nav :aria-label="t('language.label')">
-    <ul class="flex items-center gap-1 text-sm">
-      <li v-for="link in links" :key="link.code">
+    <ul class="flex items-center">
+      <li v-for="(link, index) in links" :key="link.code" class="flex items-center">
+        <span v-if="index > 0" class="px-1 font-mono text-[10px] text-ink-subtle" aria-hidden="true">/</span>
         <NuxtLink
           :to="link.to"
           :lang="link.code"
+          :aria-label="link.label"
           :aria-current="link.active ? 'true' : undefined"
-          class="rounded-full px-3 py-1 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-          :class="link.active ? 'bg-neutral-950 text-white' : 'hover:bg-neutral-100'"
+          class="inline-flex min-h-11 items-center px-2 font-mono text-[11px] uppercase tracking-[0.1em] transition-colors"
+          :class="link.active ? 'text-signal' : 'text-ink-muted hover:text-ink'"
         >
-          {{ link.label }}
+          {{ link.short }}
         </NuxtLink>
       </li>
     </ul>

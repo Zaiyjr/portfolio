@@ -5,46 +5,68 @@ defineProps<{ profile: ProfileDto | null }>()
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+const year = new Date().getFullYear()
+
+const indexItems = computed(() => [
+  { index: '01', label: t('nav.work'), to: `${localePath('/')}#work` },
+  { index: '02', label: t('home.achievements.label'), to: `${localePath('/')}#achievements` },
+  { index: '03', label: t('nav.contact'), to: localePath('/contact') },
+])
 </script>
 
 <template>
-  <section class="mx-auto grid w-full max-w-5xl gap-10 px-6 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:items-center">
-    <div>
-      <p class="text-sm font-medium uppercase tracking-widest text-neutral-600">
-        {{ t('home.eyebrow') }}
-      </p>
-      <h1 class="mt-4 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-        {{ profile?.name || t('home.title') }}
-      </h1>
-      <p class="mt-3 text-xl text-neutral-700">
-        {{ profile?.headline || t('site.role') }}
-      </p>
-      <p class="mt-6 max-w-2xl text-base leading-relaxed text-neutral-600">
-        {{ profile?.bio || t('home.lead') }}
-      </p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <NuxtLink
-          :to="`${localePath('/')}#work`"
-          class="rounded-md bg-neutral-950 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-        >
-          {{ t('home.cta.work') }}
-        </NuxtLink>
-        <NuxtLink
-          :to="localePath('/contact')"
-          class="rounded-md border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:border-neutral-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-950"
-        >
-          {{ t('home.cta.contact') }}
-        </NuxtLink>
+  <section class="flex min-h-[calc(100svh-6.8rem)] flex-col border-b border-rule sm:min-h-[calc(100svh-4rem)]">
+    <div class="wrap grid flex-1 gap-12 py-12 md:grid-cols-12 md:items-center md:gap-8 md:py-16">
+      <div class="md:col-span-8">
+        <p class="eyebrow enter flex items-center gap-3">
+          <span class="h-px w-10 bg-signal" aria-hidden="true" />
+          {{ t('home.eyebrow') }}
+        </p>
+        <h1 class="display enter enter-1 mt-6">
+          {{ profile?.name || t('home.title') }}
+        </h1>
+        <p class="lead enter enter-2 mt-6 max-w-2xl text-ink-muted">
+          {{ profile?.headline || t('site.role') }}
+        </p>
+        <p class="enter enter-3 mt-5 max-w-xl text-ink-muted">
+          {{ profile?.bio || t('home.lead') }}
+        </p>
+        <div class="enter enter-3 mt-10 flex flex-wrap gap-3">
+          <UiButton :to="`${localePath('/')}#work`">
+            {{ t('home.cta.work') }}
+            <span class="arrow" aria-hidden="true">&rarr;</span>
+          </UiButton>
+          <UiButton :to="localePath('/contact')" variant="secondary">
+            {{ t('home.cta.contact') }}
+          </UiButton>
+        </div>
       </div>
+
+      <aside class="enter enter-3 md:col-span-4 md:border-l md:border-rule md:pl-8">
+        <p class="eyebrow">{{ t('home.index.label') }}</p>
+        <ol class="mt-4 border-y border-rule">
+          <li v-for="item in indexItems" :key="item.index" class="border-b border-rule last:border-b-0">
+            <NuxtLink
+              :to="item.to"
+              class="group flex min-h-14 items-center gap-4 py-3 transition-colors hover:text-signal"
+            >
+              <span class="font-mono text-[10px] text-ink-subtle">{{ item.index }}</span>
+              <span class="flex-1 text-sm font-medium">{{ item.label }}</span>
+              <span class="arrow text-ink-subtle" aria-hidden="true">&searr;</span>
+            </NuxtLink>
+          </li>
+        </ol>
+        <p class="mt-4 text-xs leading-relaxed text-ink-subtle">
+          {{ t('home.index.note') }}
+        </p>
+      </aside>
     </div>
 
-    <img
-      v-if="profile?.avatarUrl"
-      :src="profile.avatarUrl"
-      :alt="profile.name"
-      width="224"
-      height="224"
-      class="size-40 rounded-full object-cover sm:size-56"
-    >
+    <div class="wrap flex flex-wrap items-center justify-between gap-2 border-t border-rule py-4">
+      <p class="eyebrow">{{ t('home.scroll') }}</p>
+      <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-ink-subtle">
+        {{ year }} &middot; {{ t('site.role') }}
+      </p>
+    </div>
   </section>
 </template>

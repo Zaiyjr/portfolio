@@ -1,0 +1,109 @@
+/*
+ * Ink & Signal — design tokens
+ * Layer 1: primitives (raw values, never used directly in components)
+ * Layer 2: semantic aliases (purpose)
+ * Layer 3: component tokens (buttons, fields, links)
+ */
+
+:root {
+  /* Layer 1 — primitives */
+  --paper-50: #fbfaf5;
+  --paper-100: #f5f2ea;
+  --paper-200: #eae4d6;
+  --paper-300: #d9d2c3;
+  --ink-900: #16150f;
+  --ink-700: #3b3830;
+  --ink-500: #5e594e;
+  --ink-300: #8b8578;
+  --signal-700: #a83210;
+  --signal-600: #bf3a14;
+  --signal-500: #d94a1e;
+  --signal-100: #f6dfd4;
+  --danger-700: #a01f1f;
+  --danger-100: #f7e2e0;
+  --success-700: #1e5b3a;
+  --success-100: #dfeee4;
+
+  /* Layer 2 — semantic */
+  --page: var(--paper-100);
+  --surface: var(--paper-50);
+  --surface-muted: var(--paper-200);
+  --ink: var(--ink-900);
+  --ink-muted: var(--ink-500);
+  --ink-subtle: var(--ink-300);
+  --rule: var(--paper-300);
+  --signal: var(--signal-600);
+  --signal-strong: var(--signal-700);
+  --signal-bright: var(--signal-500);
+  --signal-soft: var(--signal-100);
+  --danger: var(--danger-700);
+  --danger-soft: var(--danger-100);
+  --success: var(--success-700);
+  --success-soft: var(--success-100);
+  --focus: var(--signal-600);
+
+  /* Layer 3 — component */
+  --btn-primary-bg: var(--ink);
+  --btn-primary-fg: var(--paper-50);
+  --btn-primary-bg-hover: var(--signal);
+  --btn-primary-fg-hover: var(--paper-50);
+  --btn-secondary-bg: transparent;
+  --btn-secondary-fg: var(--ink);
+  --btn-secondary-border: var(--ink);
+  --btn-secondary-bg-hover: var(--ink);
+  --btn-secondary-fg-hover: var(--paper-50);
+  --btn-ghost-fg: var(--ink);
+  --btn-ghost-bg-hover: var(--surface-muted);
+  --field-bg: var(--surface);
+  --field-border: var(--rule);
+  --field-border-focus: var(--ink);
+  --field-placeholder: var(--ink-300);
+  --link-underline: var(--signal);
+  --selection-bg: var(--signal);
+  --selection-fg: var(--paper-50);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-paper-50: var(--paper-50);
+  --color-paper-100: var(--paper-100);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-subtle: var(--ink-subtle);
+  --color-rule: var(--rule);
+  --color-signal: var(--signal);
+  --color-signal-strong: var(--signal-strong);
+  --color-signal-bright: var(--signal-bright);
+  --color-signal-soft: var(--signal-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+
+  --font-sans: "Public Sans", "Noto Sans Lao Looped", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Instrument Serif", "Noto Serif Lao", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-display: clamp(3.5rem, 9vw, 7.5rem);
+  --text-display--line-height: 0.94;
+  --text-display--letter-spacing: -0.02em;
+  --text-headline: clamp(2.5rem, 5.5vw, 4.5rem);
+  --text-headline--line-height: 1;
+  --text-headline--letter-spacing: -0.015em;
+  --text-title: clamp(1.75rem, 3vw, 2.5rem);
+  --text-title--line-height: 1.1;
+  --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
+  --text-lead--line-height: 1.55;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.16em;
+
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+}

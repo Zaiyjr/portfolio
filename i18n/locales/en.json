@@ -42,7 +42,12 @@
       "title": "Have a project in mind?",
       "lead": "Send me a message and I will get back to you as soon as I can.",
       "cta": "Send a message"
-    }
+    },
+    "index": {
+      "label": "Index",
+      "note": "A short index of this page."
+    },
+    "scroll": "Scroll"
   },
   "work": {
     "back": "Back to work",
@@ -51,14 +56,16 @@
     "demo": "View live site",
     "repo": "View code",
     "contact": "Interested in a project like this?",
-    "contactCta": "Talk to me"
+    "contactCta": "Talk to me",
+    "overview": "Overview"
   },
   "contact": {
     "title": "Contact me",
     "lead": "Have a question or want to work together? Send me a message below.",
     "direct": {
       "title": "Direct contact",
-      "email": "Email"
+      "email": "Email",
+      "lead": "Prefer email? Reach me directly."
     },
     "form": {
       "name": "Name",
@@ -192,5 +199,12 @@
       "filterAll": "All ({count})",
       "filterUnread": "Unread ({count})"
     }
+  },
+  "footer": {
+    "label": "Colophon",
+    "site": "Site",
+    "elsewhere": "Elsewhere",
+    "contact": "Contact",
+    "builtWith": "Built with Nuxt 4 · Drizzle · TresJS"
   }
 }

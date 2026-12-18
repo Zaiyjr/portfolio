@@ -4,10 +4,10 @@ const { data: profile } = await usePublicProfile()
 </script>
 
 <template>
-  <div class="flex min-h-dvh flex-col bg-white text-neutral-950">
+  <div class="flex min-h-dvh flex-col bg-page text-ink">
     <a
       href="#main"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-neutral-950 focus:px-4 focus:py-2 focus:text-white"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-paper-50"
     >
       {{ t('a11y.skipToContent') }}
     </a>

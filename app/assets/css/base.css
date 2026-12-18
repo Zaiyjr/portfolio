@@ -322,18 +322,8 @@
   }
 
   .band-signal {
-    background:
-      radial-gradient(65% 120% at 85% 15%, rgba(212, 255, 63, 0.16) 0%, transparent 60%),
-      radial-gradient(50% 100% at 10% 90%, rgba(56, 189, 248, 0.1) 0%, transparent 55%),
-      var(--surface);
+    background: var(--surface);
     color: var(--ink);
-  }
-
-  .brand-grid-bg {
-    background-image:
-      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-    background-size: 64px 64px;
   }
 
   .arrow {

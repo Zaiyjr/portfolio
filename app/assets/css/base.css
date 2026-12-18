@@ -19,7 +19,7 @@
   h2,
   h3,
   h4 {
-    color: var(--ink);
+    color: inherit;
     font-family: var(--font-display);
     font-weight: 400;
     text-wrap: balance;
@@ -206,6 +206,16 @@
 
   .btn-ghost:hover:not(:disabled) {
     background: var(--btn-ghost-bg-hover);
+  }
+
+  .btn-inverse {
+    background: var(--paper-50);
+    color: var(--ink);
+  }
+
+  .btn-inverse:hover:not(:disabled) {
+    background: var(--ink);
+    color: var(--paper-50);
   }
 
   .field-label {

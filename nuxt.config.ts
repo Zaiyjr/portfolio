@@ -40,6 +40,7 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       whatsappNumber: process.env.NUXT_PUBLIC_WHATSAPP_NUMBER ?? '8562055006901',
+      githubUrl: process.env.NUXT_PUBLIC_GITHUB_URL ?? 'https://github.com/Zaiyjr',
     },
     appSecret: '', // NUXT_APP_SECRET (seals admin session cookies)
     databaseUrl: '', // NUXT_DATABASE_URL (defaults to file:./data/portfolio.db)

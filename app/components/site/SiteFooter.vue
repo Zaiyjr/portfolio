@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ProfileDto } from '~~/shared/types/dto'
 
-defineProps<{ profile: ProfileDto | null }>()
+const props = defineProps<{ profile: ProfileDto | null }>()
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -9,6 +9,7 @@ const year = new Date().getFullYear()
 const config = useRuntimeConfig()
 const whatsappNumber = computed(() => config.public.whatsappNumber.replace(/[^\d]/g, ''))
 const whatsappHref = computed(() => (whatsappNumber.value ? `https://wa.me/${whatsappNumber.value}` : ''))
+const githubHref = computed(() => props.profile?.githubUrl || config.public.githubUrl)
 </script>
 
 <template>
@@ -63,14 +64,15 @@ const whatsappHref = computed(() => (whatsappNumber.value ? `https://wa.me/${wha
               {{ t('footer.elsewhere') }}
             </p>
             <ul class="mt-3 space-y-1 text-sm">
-              <li v-if="profile?.githubUrl">
+              <li v-if="githubHref">
                 <a
-                  :href="profile.githubUrl"
+                  :href="githubHref"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="link-draw inline-flex min-h-11 items-center text-ink-muted hover:text-ink"
+                  class="link-draw inline-flex min-h-11 items-center gap-2 text-ink-muted hover:text-ink"
                 >
-                  GitHub
+                  <Icon name="simple-icons:github" size="16" aria-hidden="true" />
+                  <span>GitHub</span>
                 </a>
               </li>
               <li v-if="profile?.linkedinUrl">
@@ -119,7 +121,6 @@ const whatsappHref = computed(() => (whatsappNumber.value ? `https://wa.me/${wha
 
       <div class="mt-12 flex flex-wrap items-center justify-between gap-4 pt-6 text-xs text-ink-subtle">
         <p>&copy; {{ year }} {{ profile?.name || t('site.name') }}</p>
-        <p>{{ t('footer.builtWith') }}</p>
       </div>
     </div>
   </footer>

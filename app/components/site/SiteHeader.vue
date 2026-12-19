@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import type { ProfileDto } from '~~/shared/types/dto'
 
-defineProps<{ profile: ProfileDto | null }>()
+const props = defineProps<{ profile: ProfileDto | null }>()
+
+const DEFAULT_LOGO_IMAGE = 'https://img.magnific.com/free-vector/male-programmer-working-computer-office-wall-with-hanging-reminder-stickers-developer-creating-new-software-interface-coding-programming-system-administrator-designer-character_575670-1159.jpg?semt=ais_hybrid&w=740&q=80'
+const logoSrc = computed(() => props.profile?.avatarUrl || DEFAULT_LOGO_IMAGE)
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -21,20 +24,22 @@ function isCurrent(match: string | null) {
 <template>
   <header class="sticky top-0 z-40 bg-page/80 backdrop-blur-xl">
     <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
-      <NuxtLink
-        :to="localePath('/')"
+      <a
+        :href="localePath('/')"
         class="group inline-flex min-h-11 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
       >
-        <span
-          class="flex size-8 items-center justify-center rounded-lg bg-signal-soft font-display text-sm font-extrabold text-signal transition-transform duration-200 group-hover:scale-105"
+        <img
+          :src="logoSrc"
+          alt=""
           aria-hidden="true"
+          width="36"
+          height="36"
+          class="size-9 rounded-full object-cover ring-1 ring-signal/40 transition-transform duration-200 group-hover:scale-105"
         >
-          {{ (profile?.name || t('site.name')).slice(0, 1).toUpperCase() }}
-        </span>
         <span class="font-display text-sm font-bold tracking-tight text-ink">
           {{ profile?.name || t('site.name') }}
         </span>
-      </NuxtLink>
+      </a>
 
       <div class="flex items-center gap-5">
         <nav :aria-label="t('nav.label')" class="hidden sm:block">

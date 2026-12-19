@@ -43,11 +43,17 @@
       "title": "Education & competitions",
       "lead": "From learning software engineering fundamentals to competing on the national web technology stage.",
       "items": {
+        "aif": {
+          "period": "2026",
+          "tag": "Internship",
+          "title": "Software Developer Intern — AIF Group",
+          "description": "Completed the AIF Internship Program 2026 at AIF Group, gaining hands-on enterprise software development and team collaboration experience."
+        },
         "education": {
           "period": "2022 — Present",
           "tag": "Education",
-          "title": "Software Development & Computer Science",
-          "description": "Built a strong foundation in algorithms, databases, and full-stack web & mobile engineering using TypeScript, Vue/Nuxt, Next.js, Flutter, and Go."
+          "title": "National University of Laos — Website Development",
+          "description": ""
         },
         "devtour": {
           "period": "2024",

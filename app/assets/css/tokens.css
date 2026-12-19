@@ -26,6 +26,10 @@
   --danger-100: rgba(248, 113, 113, 0.12);
   --success-700: #4ade80;
   --success-100: rgba(74, 222, 128, 0.12);
+  --brand-ag-red: #fc413d;
+  --brand-ag-yellow: #ffe432;
+  --brand-ag-green: #00b95c;
+  --brand-ag-blue: #3186ff;
 
   /* Layer 2 — semantic */
   --page: #07080a;
@@ -33,13 +37,16 @@
   --surface-muted: #1a1f2b;
   --ink: #f3f4f6;
   --ink-muted: #9ca3af;
-  --ink-subtle: #6b7280;
+  --ink-subtle: var(--ink-300);
   --rule: rgba(255, 255, 255, 0.09);
+  --surface-tint: rgba(255, 255, 255, 0.04);
   --signal: var(--signal-600);
   --signal-strong: var(--signal-700);
   --signal-bright: var(--signal-500);
   --signal-soft: var(--signal-100);
+  --signal-border: rgba(212, 255, 63, 0.25);
   --signal-glow: rgba(212, 255, 63, 0.22);
+  --signal-glow-strong: rgba(212, 255, 63, 0.5);
   --danger: var(--danger-700);
   --danger-soft: var(--danger-100);
   --success: var(--success-700);
@@ -48,12 +55,13 @@
 
   /* Layer 3 — component */
   --btn-primary-bg: var(--signal);
-  --btn-primary-fg: #07080a;
+  --btn-primary-fg: var(--page);
   --btn-primary-bg-hover: var(--signal-strong);
-  --btn-primary-fg-hover: #07080a;
+  --btn-primary-fg-hover: var(--page);
   --btn-secondary-bg: rgba(255, 255, 255, 0.03);
   --btn-secondary-fg: var(--ink);
   --btn-secondary-border: rgba(255, 255, 255, 0.16);
+  --btn-secondary-border-hover: rgba(255, 255, 255, 0.32);
   --btn-secondary-bg-hover: rgba(255, 255, 255, 0.09);
   --btn-secondary-fg-hover: #ffffff;
   --btn-ghost-fg: var(--ink);
@@ -61,10 +69,10 @@
   --field-bg: #0c0e13;
   --field-border: rgba(255, 255, 255, 0.12);
   --field-border-focus: var(--signal);
-  --field-placeholder: #6b7280;
+  --field-placeholder: var(--ink-300);
   --link-underline: var(--signal);
   --selection-bg: var(--signal);
-  --selection-fg: #07080a;
+  --selection-fg: var(--page);
 }
 
 @theme inline {

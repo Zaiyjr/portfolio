@@ -42,6 +42,8 @@
       "label": "ເສັ້ນທາງປະສົບການ",
       "title": "ການສຶກສາ ແລະ ການແຂ່ງຂັນ",
       "lead": "ຈາກການເລີ່ມຕົ້ນຮຽນຮູ້ພື້ນຖານການພັດທະນາຊອບແວ ຈົນເຖິງເວທີການແຂ່ງຂັນລະດັບປະເທດ.",
+      "closeImage": "ປິດຮູບພາບ",
+      "viewImage": "ເບິ່ງຮູບພາບ: {title}",
       "items": {
         "aif": {
           "period": "2026",
@@ -241,6 +243,6 @@
     "site": "ເວັບໄຊຕ໌",
     "elsewhere": "ບ່ອນອື່ນ",
     "contact": "ຕິດຕໍ່",
-    "builtWith": "ສ້າງດ້ວຍ Nuxt 4 · Drizzle · TresJS"
+    "builtWith": "ສ້າງດ້ວຍ Nuxt 4 · Drizzle · Cloudflare"
   }
 }

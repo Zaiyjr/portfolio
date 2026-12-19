@@ -6,10 +6,7 @@ const props = defineProps<{ profile: ProfileDto | null }>()
 const { t } = useI18n()
 const localePath = useLocalePath()
 const year = new Date().getFullYear()
-const config = useRuntimeConfig()
-const whatsappNumber = computed(() => config.public.whatsappNumber.replace(/[^\d]/g, ''))
-const whatsappHref = computed(() => (whatsappNumber.value ? `https://wa.me/${whatsappNumber.value}` : ''))
-const githubHref = computed(() => props.profile?.githubUrl || config.public.githubUrl)
+const { whatsappHref, githubHref } = useContactLinks(() => props.profile)
 </script>
 
 <template>
@@ -121,6 +118,7 @@ const githubHref = computed(() => props.profile?.githubUrl || config.public.gith
 
       <div class="mt-12 flex flex-wrap items-center justify-between gap-4 pt-6 text-xs text-ink-subtle">
         <p>&copy; {{ year }} {{ profile?.name || t('site.name') }}</p>
+        <p>{{ t('footer.builtWith') }}</p>
       </div>
     </div>
   </footer>

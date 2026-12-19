@@ -195,7 +195,7 @@
   .btn-primary:hover:not(:disabled) {
     background: var(--btn-primary-bg-hover);
     color: var(--btn-primary-fg-hover);
-    box-shadow: 0 0 28px rgba(212, 255, 63, 0.28);
+    box-shadow: 0 0 28px var(--signal-glow);
   }
 
   .btn-secondary {
@@ -207,7 +207,7 @@
 
   .btn-secondary:hover:not(:disabled) {
     background: var(--btn-secondary-bg-hover);
-    border-color: rgba(255, 255, 255, 0.32);
+    border-color: var(--btn-secondary-border-hover);
     color: var(--btn-secondary-fg-hover);
   }
 
@@ -222,13 +222,13 @@
 
   .btn-inverse {
     background: var(--signal);
-    color: #07080a;
+    color: var(--page);
   }
 
   .btn-inverse:hover:not(:disabled) {
     background: var(--signal-strong);
-    color: #07080a;
-    box-shadow: 0 0 32px rgba(212, 255, 63, 0.35);
+    color: var(--page);
+    box-shadow: 0 0 32px var(--signal-glow);
   }
 
   .field-label {
@@ -258,7 +258,7 @@
 
   .field-input:focus {
     border-color: var(--field-border-focus);
-    box-shadow: 0 0 0 3px rgba(212, 255, 63, 0.12);
+    box-shadow: 0 0 0 3px var(--signal-soft);
     outline: none;
   }
 
@@ -285,13 +285,13 @@
 
   .badge {
     align-items: center;
-    background: rgba(255, 255, 255, 0.04);
+    background: var(--surface-tint);
     border: 1px solid var(--rule);
     border-radius: 999px;
     color: var(--ink-muted);
     display: inline-flex;
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     letter-spacing: 0.04em;
     padding: 0.25rem 0.7rem;
     white-space: nowrap;
@@ -299,7 +299,7 @@
 
   .badge-signal {
     background: var(--signal-soft);
-    border-color: rgba(212, 255, 63, 0.25);
+    border-color: var(--signal-border);
     color: var(--signal);
   }
 
@@ -309,18 +309,7 @@
     border-radius: var(--radius-sm);
   }
 
-  .glass-panel {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.015) 100%);
-    border: 1px solid var(--rule);
-    border-radius: var(--radius-md);
-    backdrop-filter: blur(16px);
-  }
-
-  .band-ink {
-    background: var(--surface);
-    color: var(--ink);
-  }
-
+  .band-ink,
   .band-signal {
     background: var(--surface);
     color: var(--ink);

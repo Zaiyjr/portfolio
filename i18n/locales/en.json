@@ -33,6 +33,44 @@
       "techLabel": "Technologies used",
       "view": "View details"
     },
+    "tools": {
+      "label": "Tech stack",
+      "title": "Tools & technologies",
+      "lead": "The languages, frameworks, and tools I use to design, build, and ship full-stack products."
+    },
+    "timeline": {
+      "label": "Journey",
+      "title": "Education & competitions",
+      "lead": "From learning software engineering fundamentals to competing on the national web technology stage.",
+      "closeImage": "Close image",
+      "viewImage": "View image: {title}",
+      "items": {
+        "aif": {
+          "period": "2026",
+          "tag": "Internship",
+          "title": "Software Developer Intern — AIF Group",
+          "description": "Completed the AIF Internship Program 2026 at AIF Group, gaining hands-on enterprise software development and team collaboration experience."
+        },
+        "education": {
+          "period": "2022 — Present",
+          "tag": "Education",
+          "title": "National University of Laos — Website Development",
+          "description": ""
+        },
+        "devtour": {
+          "period": "2024",
+          "tag": "Competition",
+          "title": "Dev Tour Laos 2nd — Web Technologies",
+          "description": "Competed in national web development challenges, designing and shipping responsive full-stack web applications under strict time constraints."
+        },
+        "worldskills": {
+          "period": "2025",
+          "tag": "National Stage",
+          "title": "4th National Skills Competition (WorldSkills Laos)",
+          "description": "Represented in the Web Technologies category at the 4th National Skills Competition of Laos, collaborating and competing with top young developers nationwide."
+        }
+      }
+    },
     "achievements": {
       "label": "Awards and achievements",
       "title": "Some highlights"
@@ -205,6 +243,6 @@
     "site": "Site",
     "elsewhere": "Elsewhere",
     "contact": "Contact",
-    "builtWith": "Built with Nuxt 4 · Drizzle · TresJS"
+    "builtWith": "Built with Nuxt 4 · Drizzle · Cloudflare"
   }
 }

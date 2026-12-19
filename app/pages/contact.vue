@@ -2,6 +2,7 @@
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { data: profile } = await usePublicProfile()
+const { whatsappNumber, whatsappHref, githubHref } = useContactLinks(profile)
 
 const form = reactive({
   name: '',
@@ -89,12 +90,10 @@ useSeoMeta({
 
 <template>
   <div>
-    <header class="border-b border-rule">
-      <div class="wrap py-12 sm:py-16">
-        <p class="eyebrow flex items-center gap-3">
-          <span class="text-signal">03</span>
-          <span class="h-px w-8 bg-rule" aria-hidden="true" />
-          <span>{{ t('nav.contact') }}</span>
+    <header>
+      <div class="wrap py-14 sm:py-20">
+        <p class="eyebrow text-signal">
+          {{ t('nav.contact') }}
         </p>
         <h1 class="display mt-5">{{ t('contact.title') }}</h1>
         <p class="lead mt-6 max-w-2xl text-ink-muted">{{ t('contact.lead') }}</p>
@@ -107,8 +106,8 @@ useSeoMeta({
           v-if="banner"
           role="status"
           aria-live="polite"
-          class="border px-4 py-3 text-sm"
-          :class="banner.tone === 'success' ? 'border-success bg-success-soft text-success' : 'border-danger bg-danger-soft text-danger'"
+          class="rounded-xl px-4 py-3 text-sm"
+          :class="banner.tone === 'success' ? 'bg-success-soft text-success' : 'bg-danger-soft text-danger'"
         >
           {{ banner.text }}
         </div>
@@ -169,7 +168,7 @@ useSeoMeta({
         </UiButton>
       </form>
 
-      <aside class="border-t border-rule pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+      <aside class="h-fit rounded-2xl bg-surface p-6">
         <h2 class="eyebrow">{{ t('contact.direct.title') }}</h2>
         <p class="mt-4 text-sm leading-relaxed text-ink-muted">
           {{ t('contact.direct.lead') }}
@@ -182,14 +181,28 @@ useSeoMeta({
               {{ profile.email }}
             </a>
           </li>
-          <li v-if="profile?.githubUrl">
+          <li v-if="whatsappHref">
+            <span class="eyebrow block">WhatsApp</span>
             <a
-              :href="profile.githubUrl"
+              :href="whatsappHref"
               target="_blank"
               rel="noopener noreferrer"
-              class="link-draw inline-flex min-h-11 items-center"
+              class="link mt-1 inline-flex min-h-11 items-center gap-2"
             >
-              GitHub <span class="ml-1 text-ink-subtle" aria-hidden="true">&nearr;</span>
+              <Icon name="logos:whatsapp-icon" size="18" aria-hidden="true" />
+              <span>+{{ whatsappNumber }}</span>
+            </a>
+          </li>
+          <li v-if="githubHref">
+            <a
+              :href="githubHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link-draw inline-flex min-h-11 items-center gap-2"
+            >
+              <Icon name="simple-icons:github" size="16" aria-hidden="true" />
+              <span>GitHub</span>
+              <span class="text-ink-subtle" aria-hidden="true">&nearr;</span>
             </a>
           </li>
           <li v-if="profile?.linkedinUrl">

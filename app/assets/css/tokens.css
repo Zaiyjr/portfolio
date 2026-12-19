@@ -1,41 +1,52 @@
 /*
- * Ink & Signal — design tokens
- * Layer 1: primitives (raw values, never used directly in components)
- * Layer 2: semantic aliases (purpose)
- * Layer 3: component tokens (buttons, fields, links)
+ * Obsidian & Volt — Creative Dark Brand Tokens
+ * Layer 1: primitives
+ * Layer 2: semantic aliases
+ * Layer 3: component tokens
  */
 
 :root {
+  color-scheme: dark;
+
   /* Layer 1 — primitives */
-  --paper-50: #fbfaf5;
-  --paper-100: #f5f2ea;
-  --paper-200: #eae4d6;
-  --paper-300: #d9d2c3;
-  --ink-900: #16150f;
-  --ink-700: #3b3830;
-  --ink-500: #5e594e;
-  --ink-300: #8b8578;
-  --signal-700: #a83210;
-  --signal-600: #bf3a14;
-  --signal-500: #d94a1e;
-  --signal-100: #f6dfd4;
-  --danger-700: #a01f1f;
-  --danger-100: #f7e2e0;
-  --success-700: #1e5b3a;
-  --success-100: #dfeee4;
+  --paper-50: #f3f4f6;
+  --paper-100: #07080a;
+  --paper-200: #11131a;
+  --paper-300: rgba(255, 255, 255, 0.1);
+  --ink-900: #f3f4f6;
+  --ink-700: #d1d5db;
+  --ink-500: #9ca3af;
+  --ink-300: #8e95a3;
+  --signal-700: #e4ff7a;
+  --signal-600: #d4ff3f;
+  --signal-500: #b8e61e;
+  --signal-100: rgba(212, 255, 63, 0.12);
+  --accent-cyan: #38bdf8;
+  --danger-700: #f87171;
+  --danger-100: rgba(248, 113, 113, 0.12);
+  --success-700: #4ade80;
+  --success-100: rgba(74, 222, 128, 0.12);
+  --brand-ag-red: #fc413d;
+  --brand-ag-yellow: #ffe432;
+  --brand-ag-green: #00b95c;
+  --brand-ag-blue: #3186ff;
 
   /* Layer 2 — semantic */
-  --page: var(--paper-100);
-  --surface: var(--paper-50);
-  --surface-muted: var(--paper-200);
-  --ink: var(--ink-900);
-  --ink-muted: var(--ink-500);
+  --page: #07080a;
+  --surface: #12151d;
+  --surface-muted: #1a1f2b;
+  --ink: #f3f4f6;
+  --ink-muted: #9ca3af;
   --ink-subtle: var(--ink-300);
-  --rule: var(--paper-300);
+  --rule: rgba(255, 255, 255, 0.09);
+  --surface-tint: rgba(255, 255, 255, 0.04);
   --signal: var(--signal-600);
   --signal-strong: var(--signal-700);
   --signal-bright: var(--signal-500);
   --signal-soft: var(--signal-100);
+  --signal-border: rgba(212, 255, 63, 0.25);
+  --signal-glow: rgba(212, 255, 63, 0.22);
+  --signal-glow-strong: rgba(212, 255, 63, 0.5);
   --danger: var(--danger-700);
   --danger-soft: var(--danger-100);
   --success: var(--success-700);
@@ -43,24 +54,25 @@
   --focus: var(--signal-600);
 
   /* Layer 3 — component */
-  --btn-primary-bg: var(--ink);
-  --btn-primary-fg: var(--paper-50);
-  --btn-primary-bg-hover: var(--signal);
-  --btn-primary-fg-hover: var(--paper-50);
-  --btn-secondary-bg: transparent;
+  --btn-primary-bg: var(--signal);
+  --btn-primary-fg: var(--page);
+  --btn-primary-bg-hover: var(--signal-strong);
+  --btn-primary-fg-hover: var(--page);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.03);
   --btn-secondary-fg: var(--ink);
-  --btn-secondary-border: var(--ink);
-  --btn-secondary-bg-hover: var(--ink);
-  --btn-secondary-fg-hover: var(--paper-50);
+  --btn-secondary-border: rgba(255, 255, 255, 0.16);
+  --btn-secondary-border-hover: rgba(255, 255, 255, 0.32);
+  --btn-secondary-bg-hover: rgba(255, 255, 255, 0.09);
+  --btn-secondary-fg-hover: #ffffff;
   --btn-ghost-fg: var(--ink);
-  --btn-ghost-bg-hover: var(--surface-muted);
-  --field-bg: var(--surface);
-  --field-border: var(--rule);
-  --field-border-focus: var(--ink);
+  --btn-ghost-bg-hover: rgba(255, 255, 255, 0.06);
+  --field-bg: #0c0e13;
+  --field-border: rgba(255, 255, 255, 0.12);
+  --field-border-focus: var(--signal);
   --field-placeholder: var(--ink-300);
   --link-underline: var(--signal);
   --selection-bg: var(--signal);
-  --selection-fg: var(--paper-50);
+  --selection-fg: var(--page);
 }
 
 @theme inline {
@@ -82,27 +94,27 @@
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
 
-  --font-sans: "Public Sans", "Noto Sans Lao Looped", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Instrument Serif", "Noto Serif Lao", ui-serif, Georgia, serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Lao Looped", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", "Plus Jakarta Sans", "Noto Sans Lao Looped", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --text-display: clamp(3.5rem, 9vw, 7.5rem);
-  --text-display--line-height: 0.94;
-  --text-display--letter-spacing: -0.02em;
-  --text-headline: clamp(2.5rem, 5.5vw, 4.5rem);
-  --text-headline--line-height: 1;
-  --text-headline--letter-spacing: -0.015em;
-  --text-title: clamp(1.75rem, 3vw, 2.5rem);
-  --text-title--line-height: 1.1;
-  --text-lead: clamp(1.125rem, 1.6vw, 1.375rem);
-  --text-lead--line-height: 1.55;
-  --text-label: 0.6875rem;
+  --text-display: clamp(3rem, 7.5vw, 6.25rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.035em;
+  --text-headline: clamp(2.125rem, 4.5vw, 3.75rem);
+  --text-headline--line-height: 1.04;
+  --text-headline--letter-spacing: -0.03em;
+  --text-title: clamp(1.375rem, 2.5vw, 2rem);
+  --text-title--line-height: 1.15;
+  --text-lead: clamp(1.0625rem, 1.5vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+  --text-label: 0.75rem;
   --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.16em;
+  --text-label--letter-spacing: 0.1em;
 
-  --radius-xs: 2px;
-  --radius-sm: 3px;
-  --radius-md: 4px;
+  --radius-xs: 8px;
+  --radius-sm: 14px;
+  --radius-md: 20px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);

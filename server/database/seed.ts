@@ -33,8 +33,8 @@ const seedProjects = [
     title: { lo: 'ພອດຟໂລລິໂອ 3D', en: '3D Portfolio' },
     category: { lo: 'ເວັບໄຊຕ໌', en: 'Web' },
     summary: {
-      lo: 'ພອດຟໂລລິໂອສ່ວນຕົວທີ່ສ້າງດ້ວຍ Nuxt 4 ແລະ TresJS.',
-      en: 'Personal portfolio built with Nuxt 4 and TresJS.',
+      lo: 'ພອດຟໂລລິໂອສ່ວນຕົວທີ່ສ້າງດ້ວຍ Nuxt 4 ແລະ Drizzle.',
+      en: 'Personal portfolio built with Nuxt 4 and Drizzle.',
     },
     description: {
       lo: 'ຕົວຢ່າງຂໍ້ມູນສຳລັບການພັດທະນາ. ແກ້ໄຂ ຫຼື ລຶບໄດ້ໃນໜ້າ admin.',
@@ -42,7 +42,7 @@ const seedProjects = [
     },
     coverImage: null,
     gallery: [],
-    tech: ['Nuxt 4', 'Vue 3', 'TresJS', 'Drizzle'],
+    tech: ['Nuxt 4', 'Vue 3', 'Drizzle', 'Cloudflare'],
     demoUrl: null,
     repoUrl: null,
     year: 2026,

@@ -4,7 +4,6 @@ const { t } = useI18n()
 interface ToolItem {
   name: string
   icon?: string
-  custom?: 'antigravity'
 }
 
 const tools: ToolItem[] = [
@@ -20,7 +19,7 @@ const tools: ToolItem[] = [
   { name: 'PostgreSQL', icon: 'logos:postgresql' },
   { name: 'Docker', icon: 'logos:docker-icon' },
   { name: 'Git', icon: 'logos:git-icon' },
-  { name: 'Antigravity IDE', custom: 'antigravity' },
+  { name: 'Antigravity IDE' },
 ]
 </script>
 
@@ -47,7 +46,7 @@ const tools: ToolItem[] = [
             class="transition-transform duration-200 group-hover:scale-110"
           />
           <svg
-            v-else-if="tool.custom === 'antigravity'"
+            v-else
             viewBox="0 0 40 40"
             class="size-[34px] transition-transform duration-200 group-hover:scale-110"
             fill="none"
@@ -55,10 +54,10 @@ const tools: ToolItem[] = [
           >
             <defs>
               <linearGradient id="ag-official" x1="6" y1="34" x2="34" y2="8" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#FC413D" />
-                <stop offset="32%" stop-color="#FFE432" />
-                <stop offset="66%" stop-color="#00B95C" />
-                <stop offset="100%" stop-color="#3186FF" />
+                <stop offset="0%" style="stop-color: var(--brand-ag-red)" />
+                <stop offset="32%" style="stop-color: var(--brand-ag-yellow)" />
+                <stop offset="66%" style="stop-color: var(--brand-ag-green)" />
+                <stop offset="100%" style="stop-color: var(--brand-ag-blue)" />
               </linearGradient>
             </defs>
             <path

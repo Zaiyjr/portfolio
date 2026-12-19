@@ -12,7 +12,6 @@ export default defineNuxtConfig({
     '@nuxt/icon',
     '@nuxt/image',
     '@nuxtjs/seo',
-    '@tresjs/nuxt',
     'nuxt-auth-utils',
   ],
   css: ['~/assets/css/main.css'],

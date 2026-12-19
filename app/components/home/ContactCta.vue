@@ -1,13 +1,11 @@
 <script setup lang="ts">
 import type { ProfileDto } from '~~/shared/types/dto'
 
-defineProps<{ profile: ProfileDto | null }>()
+const props = defineProps<{ profile: ProfileDto | null }>()
 
 const { t } = useI18n()
 const localePath = useLocalePath()
-const config = useRuntimeConfig()
-const whatsappNumber = computed(() => config.public.whatsappNumber.replace(/[^\d]/g, ''))
-const whatsappHref = computed(() => (whatsappNumber.value ? `https://wa.me/${whatsappNumber.value}` : ''))
+const { whatsappHref } = useContactLinks(() => props.profile)
 </script>
 
 <template>

@@ -24,6 +24,7 @@
 ## Production
 
 - **Site**: https://portfolio.zict-tech.site (Cloudflare Workers + custom domain, see `wrangler.jsonc`)
+- **Public config**: `NUXT_PUBLIC_SITE_URL`, `NUXT_PUBLIC_WHATSAPP_NUMBER`, `NUXT_PUBLIC_GITHUB_URL` (client-visible, defaults in `nuxt.config.ts`)
 - **Database**: Turso (libSQL). Set `wrangler secret put NUXT_DATABASE_URL` and `NUXT_DATABASE_AUTH_TOKEN`.
 - **Transactional email**: Resend. Set `wrangler secret put NUXT_RESEND_API_KEY` (and optionally `NUXT_MAIL_FROM`).
   Without the key, contact-form notifications fall back to logging the envelope.

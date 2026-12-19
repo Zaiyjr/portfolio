@@ -33,11 +33,11 @@ useSeoMeta({
 
 <template>
   <article v-if="project">
-    <header class="border-b border-rule">
+    <header>
       <div class="wrap py-10 sm:py-16">
         <NuxtLink
           :to="`${localePath('/')}#work`"
-          class="link-draw inline-flex min-h-11 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-muted hover:text-ink"
+          class="link-draw inline-flex min-h-11 items-center gap-2 font-mono text-xs uppercase tracking-[0.12em] text-ink-muted hover:text-ink"
         >
           <span aria-hidden="true">&larr;</span>
           {{ t('work.back') }}
@@ -74,7 +74,7 @@ useSeoMeta({
         :alt="project.title"
         width="1280"
         height="720"
-        class="aspect-video w-full rounded-2xl border border-rule object-cover"
+        class="aspect-video w-full rounded-2xl object-cover"
       >
 
       <div
@@ -92,7 +92,7 @@ useSeoMeta({
 
         <aside
           v-if="project.tech.length"
-          class="border-t border-rule pt-6 md:border-l md:border-t-0 md:pl-6 md:pt-0"
+          class="h-fit rounded-2xl bg-surface p-6"
         >
           <h2 class="eyebrow">{{ t('work.tech') }}</h2>
           <ul class="mt-4 flex flex-wrap gap-2">
@@ -103,7 +103,7 @@ useSeoMeta({
         </aside>
       </div>
 
-      <section v-if="project.gallery.length" class="mt-16 border-t border-rule pt-8" :aria-label="t('work.gallery')">
+      <section v-if="project.gallery.length" class="mt-16" :aria-label="t('work.gallery')">
         <h2 class="eyebrow">{{ t('work.gallery') }}</h2>
         <ul class="mt-5 grid gap-4 sm:grid-cols-2">
           <li v-for="(image, index) in project.gallery" :key="image">
@@ -113,7 +113,7 @@ useSeoMeta({
               width="640"
               height="400"
               loading="lazy"
-              class="aspect-[8/5] w-full border border-rule object-cover"
+              class="aspect-[8/5] w-full rounded-2xl object-cover"
             >
           </li>
         </ul>

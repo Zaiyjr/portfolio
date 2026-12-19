@@ -2,10 +2,7 @@
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { data: profile } = await usePublicProfile()
-const config = useRuntimeConfig()
-const whatsappNumber = computed(() => config.public.whatsappNumber.replace(/[^\d]/g, ''))
-const whatsappHref = computed(() => (whatsappNumber.value ? `https://wa.me/${whatsappNumber.value}` : ''))
-const githubHref = computed(() => profile.value?.githubUrl || config.public.githubUrl)
+const { whatsappNumber, whatsappHref, githubHref } = useContactLinks(profile)
 
 const form = reactive({
   name: '',
@@ -109,8 +106,8 @@ useSeoMeta({
           v-if="banner"
           role="status"
           aria-live="polite"
-          class="border px-4 py-3 text-sm"
-          :class="banner.tone === 'success' ? 'border-success bg-success-soft text-success' : 'border-danger bg-danger-soft text-danger'"
+          class="rounded-xl px-4 py-3 text-sm"
+          :class="banner.tone === 'success' ? 'bg-success-soft text-success' : 'bg-danger-soft text-danger'"
         >
           {{ banner.text }}
         </div>
@@ -171,7 +168,7 @@ useSeoMeta({
         </UiButton>
       </form>
 
-      <aside class="border-t border-rule pt-8 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+      <aside class="h-fit rounded-2xl bg-surface p-6">
         <h2 class="eyebrow">{{ t('contact.direct.title') }}</h2>
         <p class="mt-4 text-sm leading-relaxed text-ink-muted">
           {{ t('contact.direct.lead') }}

@@ -33,6 +33,11 @@
       "techLabel": "Technologies used",
       "view": "View details"
     },
+    "tools": {
+      "label": "Tech stack",
+      "title": "Tools & technologies",
+      "lead": "The languages, frameworks, and tools I use to design, build, and ship full-stack products."
+    },
     "achievements": {
       "label": "Awards and achievements",
       "title": "Some highlights"

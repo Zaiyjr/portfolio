@@ -32,12 +32,15 @@ export default defineNuxtConfig({
       { code: 'en', language: 'en', name: 'English', file: 'en.json' },
     ],
     defaultLocale: 'lo',
-    strategy: 'prefix_except_default',
+    strategy: 'no_prefix',
     langDir: 'locales',
     detectBrowserLanguage: false,
     baseUrl: siteUrl,
   },
   runtimeConfig: {
+    public: {
+      whatsappNumber: process.env.NUXT_PUBLIC_WHATSAPP_NUMBER ?? '8562055006901',
+    },
     appSecret: '', // NUXT_APP_SECRET (seals admin session cookies)
     databaseUrl: '', // NUXT_DATABASE_URL (defaults to file:./data/portfolio.db)
     databaseAuthToken: '', // NUXT_DATABASE_AUTH_TOKEN

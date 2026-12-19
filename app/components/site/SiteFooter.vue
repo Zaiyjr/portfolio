@@ -6,6 +6,9 @@ defineProps<{ profile: ProfileDto | null }>()
 const { t } = useI18n()
 const localePath = useLocalePath()
 const year = new Date().getFullYear()
+const config = useRuntimeConfig()
+const whatsappNumber = computed(() => config.public.whatsappNumber.replace(/[^\d]/g, ''))
+const whatsappHref = computed(() => (whatsappNumber.value ? `https://wa.me/${whatsappNumber.value}` : ''))
 </script>
 
 <template>
@@ -91,6 +94,17 @@ const year = new Date().getFullYear()
               <li v-if="profile?.email">
                 <a :href="`mailto:${profile.email}`" class="link-draw inline-flex min-h-11 items-center text-ink-muted hover:text-ink">
                   {{ t('contact.direct.email') }}
+                </a>
+              </li>
+              <li v-if="whatsappHref">
+                <a
+                  :href="whatsappHref"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="link-draw inline-flex min-h-11 items-center gap-2 text-ink-muted hover:text-ink"
+                >
+                  <Icon name="logos:whatsapp-icon" size="16" aria-hidden="true" />
+                  <span>WhatsApp</span>
                 </a>
               </li>
               <li>

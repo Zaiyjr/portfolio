@@ -25,6 +25,7 @@ useSeoMeta({
   <div>
     <HomeHeroSection :profile="profile" />
     <HomeFeaturedProjects :projects="projects" />
+    <HomeToolsSection />
     <HomeAchievementsSection :achievements="achievements" />
     <HomeContactCta :profile="profile" />
   </div>

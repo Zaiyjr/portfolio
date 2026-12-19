@@ -5,6 +5,9 @@ defineProps<{ profile: ProfileDto | null }>()
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+const config = useRuntimeConfig()
+const whatsappNumber = computed(() => config.public.whatsappNumber.replace(/[^\d]/g, ''))
+const whatsappHref = computed(() => (whatsappNumber.value ? `https://wa.me/${whatsappNumber.value}` : ''))
 </script>
 
 <template>
@@ -26,11 +29,17 @@ const localePath = useLocalePath()
             </p>
           </div>
 
-          <div class="flex flex-col items-start gap-4 lg:items-end">
-            <UiButton :to="localePath('/contact')" variant="inverse">
-              {{ t('home.contact.cta') }}
-              <span class="arrow" aria-hidden="true">&rarr;</span>
-            </UiButton>
+          <div class="flex flex-col items-start gap-3 lg:items-end">
+            <div class="flex flex-wrap items-center gap-3">
+              <UiButton :to="localePath('/contact')" variant="inverse">
+                {{ t('home.contact.cta') }}
+                <span class="arrow" aria-hidden="true">&rarr;</span>
+              </UiButton>
+              <UiButton v-if="whatsappHref" :href="whatsappHref" external variant="secondary">
+                <Icon name="logos:whatsapp-icon" size="18" aria-hidden="true" />
+                <span>WhatsApp</span>
+              </UiButton>
+            </div>
             <a
               v-if="profile?.email"
               :href="`mailto:${profile.email}`"

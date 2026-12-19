@@ -2,6 +2,9 @@
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { data: profile } = await usePublicProfile()
+const config = useRuntimeConfig()
+const whatsappNumber = computed(() => config.public.whatsappNumber.replace(/[^\d]/g, ''))
+const whatsappHref = computed(() => (whatsappNumber.value ? `https://wa.me/${whatsappNumber.value}` : ''))
 
 const form = reactive({
   name: '',
@@ -178,6 +181,18 @@ useSeoMeta({
             <span class="eyebrow block">{{ t('contact.direct.email') }}</span>
             <a :href="`mailto:${profile.email}`" class="link mt-1 inline-flex min-h-11 items-center">
               {{ profile.email }}
+            </a>
+          </li>
+          <li v-if="whatsappHref">
+            <span class="eyebrow block">WhatsApp</span>
+            <a
+              :href="whatsappHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="link mt-1 inline-flex min-h-11 items-center gap-2"
+            >
+              <Icon name="logos:whatsapp-icon" size="18" aria-hidden="true" />
+              <span>+{{ whatsappNumber }}</span>
             </a>
           </li>
           <li v-if="profile?.githubUrl">

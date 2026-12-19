@@ -16,7 +16,7 @@
   --ink-900: #f3f4f6;
   --ink-700: #d1d5db;
   --ink-500: #9ca3af;
-  --ink-300: #6b7280;
+  --ink-300: #8e95a3;
   --signal-700: #e4ff7a;
   --signal-600: #d4ff3f;
   --signal-500: #b8e61e;
@@ -29,8 +29,8 @@
 
   /* Layer 2 — semantic */
   --page: #07080a;
-  --surface: #0e1015;
-  --surface-muted: #161922;
+  --surface: #12151d;
+  --surface-muted: #1a1f2b;
   --ink: #f3f4f6;
   --ink-muted: #9ca3af;
   --ink-subtle: #6b7280;
@@ -39,6 +39,7 @@
   --signal-strong: var(--signal-700);
   --signal-bright: var(--signal-500);
   --signal-soft: var(--signal-100);
+  --signal-glow: rgba(212, 255, 63, 0.22);
   --danger: var(--danger-700);
   --danger-soft: var(--danger-100);
   --success: var(--success-700);

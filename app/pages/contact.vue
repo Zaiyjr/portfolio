@@ -89,11 +89,10 @@ useSeoMeta({
 
 <template>
   <div>
-    <header class="brand-grid-bg border-b border-rule">
+    <header>
       <div class="wrap py-14 sm:py-20">
-        <p class="eyebrow inline-flex items-center gap-2.5 text-signal">
-          <span class="size-1.5 rounded-full bg-signal" aria-hidden="true" />
-          <span>{{ t('nav.contact') }}</span>
+        <p class="eyebrow text-signal">
+          {{ t('nav.contact') }}
         </p>
         <h1 class="display mt-5">{{ t('contact.title') }}</h1>
         <p class="lead mt-6 max-w-2xl text-ink-muted">{{ t('contact.lead') }}</p>

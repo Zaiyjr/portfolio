@@ -9,7 +9,7 @@ const year = new Date().getFullYear()
 </script>
 
 <template>
-  <footer class="border-t border-rule bg-surface">
+  <footer class="bg-surface">
     <div class="wrap py-14 sm:py-20">
       <div class="grid gap-12 md:grid-cols-[minmax(0,1fr)_auto]">
         <div>
@@ -33,7 +33,7 @@ const year = new Date().getFullYear()
 
         <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
+            <p class="font-mono text-xs uppercase tracking-[0.1em] text-ink-subtle">
               {{ t('footer.site') }}
             </p>
             <ul class="mt-3 space-y-1 text-sm">
@@ -56,7 +56,7 @@ const year = new Date().getFullYear()
           </div>
 
           <div>
-            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
+            <p class="font-mono text-xs uppercase tracking-[0.1em] text-ink-subtle">
               {{ t('footer.elsewhere') }}
             </p>
             <ul class="mt-3 space-y-1 text-sm">
@@ -84,7 +84,7 @@ const year = new Date().getFullYear()
           </div>
 
           <div class="col-span-2 sm:col-span-1">
-            <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-ink-subtle">
+            <p class="font-mono text-xs uppercase tracking-[0.1em] text-ink-subtle">
               {{ t('footer.contact') }}
             </p>
             <ul class="mt-3 space-y-1 text-sm">
@@ -103,7 +103,7 @@ const year = new Date().getFullYear()
         </div>
       </div>
 
-      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-rule pt-6 text-xs text-ink-subtle">
+      <div class="mt-12 flex flex-wrap items-center justify-between gap-4 pt-6 text-xs text-ink-subtle">
         <p>&copy; {{ year }} {{ profile?.name || t('site.name') }}</p>
         <p>{{ t('footer.builtWith') }}</p>
       </div>

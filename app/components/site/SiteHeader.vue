@@ -19,14 +19,14 @@ function isCurrent(match: string | null) {
 </script>
 
 <template>
-  <header class="sticky top-0 z-40 border-b border-rule bg-page/80 backdrop-blur-xl">
+  <header class="sticky top-0 z-40 bg-page/80 backdrop-blur-xl">
     <div class="wrap flex h-[4.5rem] items-center justify-between gap-4">
       <NuxtLink
         :to="localePath('/')"
         class="group inline-flex min-h-11 items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal"
       >
         <span
-          class="flex size-8 items-center justify-center rounded-lg border border-signal/35 bg-signal-soft font-display text-sm font-extrabold text-signal transition-transform duration-200 group-hover:scale-105"
+          class="flex size-8 items-center justify-center rounded-lg bg-signal-soft font-display text-sm font-extrabold text-signal transition-transform duration-200 group-hover:scale-105"
           aria-hidden="true"
         >
           {{ (profile?.name || t('site.name')).slice(0, 1).toUpperCase() }}
@@ -55,7 +55,7 @@ function isCurrent(match: string | null) {
       </div>
     </div>
 
-    <div class="border-t border-rule sm:hidden">
+    <div class="sm:hidden">
       <nav :aria-label="t('nav.label')" class="wrap">
         <ul class="flex items-center gap-6">
           <li v-for="link in links" :key="link.to">

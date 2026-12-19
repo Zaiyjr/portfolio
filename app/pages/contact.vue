@@ -5,6 +5,7 @@ const { data: profile } = await usePublicProfile()
 const config = useRuntimeConfig()
 const whatsappNumber = computed(() => config.public.whatsappNumber.replace(/[^\d]/g, ''))
 const whatsappHref = computed(() => (whatsappNumber.value ? `https://wa.me/${whatsappNumber.value}` : ''))
+const githubHref = computed(() => profile.value?.githubUrl || config.public.githubUrl)
 
 const form = reactive({
   name: '',
@@ -195,14 +196,16 @@ useSeoMeta({
               <span>+{{ whatsappNumber }}</span>
             </a>
           </li>
-          <li v-if="profile?.githubUrl">
+          <li v-if="githubHref">
             <a
-              :href="profile.githubUrl"
+              :href="githubHref"
               target="_blank"
               rel="noopener noreferrer"
-              class="link-draw inline-flex min-h-11 items-center"
+              class="link-draw inline-flex min-h-11 items-center gap-2"
             >
-              GitHub <span class="ml-1 text-ink-subtle" aria-hidden="true">&nearr;</span>
+              <Icon name="simple-icons:github" size="16" aria-hidden="true" />
+              <span>GitHub</span>
+              <span class="text-ink-subtle" aria-hidden="true">&nearr;</span>
             </a>
           </li>
           <li v-if="profile?.linkedinUrl">

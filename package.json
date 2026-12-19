@@ -9,13 +9,14 @@
     "dev": "nuxt dev",
     "build": "nuxt build",
     "preview": "nuxt preview",
+    "deploy": "nuxt build && wrangler deploy --config .output/server/wrangler.json",
     "postinstall": "nuxt prepare",
     "typecheck": "nuxt typecheck",
     "lint": "eslint .",
     "test": "vitest run",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx server/database/migrate.ts",
-    "db:seed": "tsx server/database/seed.ts",
+    "db:migrate": "tsx --env-file-if-exists=.env server/database/migrate.ts",
+    "db:seed": "tsx --env-file-if-exists=.env server/database/seed.ts",
     "db:studio": "drizzle-kit studio",
     "admin:hash": "tsx scripts/admin-hash.ts"
   },
@@ -46,6 +47,7 @@
     "tsx": "^4.23.16",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2",
-    "vue-tsc": "^3.4.3"
+    "vue-tsc": "^3.4.3",
+    "wrangler": "^4.176.0"
   }
 }

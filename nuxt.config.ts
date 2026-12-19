@@ -1,7 +1,6 @@
 import tailwindcss from '@tailwindcss/vite'
 
-// Replace the .example fallback with the real production origin in .env before launch.
-const siteUrl = process.env.NUXT_PUBLIC_SITE_URL ?? 'https://portfolio.example'
+const siteUrl = process.env.NUXT_PUBLIC_SITE_URL ?? 'https://portfolio.zict-tech.site'
 
 export default defineNuxtConfig({
   compatibilityDate: '2026-12-01',
@@ -37,16 +36,25 @@ export default defineNuxtConfig({
     detectBrowserLanguage: false,
     baseUrl: siteUrl,
   },
+  nitro: {
+    preset: 'cloudflare_module',
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
+    },
+  },
   runtimeConfig: {
     public: {
       whatsappNumber: process.env.NUXT_PUBLIC_WHATSAPP_NUMBER ?? '8562055006901',
       githubUrl: process.env.NUXT_PUBLIC_GITHUB_URL ?? 'https://github.com/Zaiyjr',
     },
     appSecret: '', // NUXT_APP_SECRET (seals admin session cookies)
-    databaseUrl: '', // NUXT_DATABASE_URL (defaults to file:./data/portfolio.db)
+    databaseUrl: '', // NUXT_DATABASE_URL (defaults to file:./data/portfolio.db; use libsql://... for Turso)
     databaseAuthToken: '', // NUXT_DATABASE_AUTH_TOKEN
     adminEmail: '', // NUXT_ADMIN_EMAIL
     adminPasswordHash: '', // NUXT_ADMIN_PASSWORD_HASH
+    resendApiKey: '', // NUXT_RESEND_API_KEY
+    mailFrom: 'Portfolio <noreply@portfolio.zict-tech.site>', // NUXT_MAIL_FROM
     session: {
       name: 'portfolio-admin',
     },

@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "main": "./.output/server/index.mjs",
+  // Keep >= 2026-12-01: workerd only provides WeakRef from this date,
+  // which nuxt-site-config's i18n SSR plugin requires (otherwise 500 on /).
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "./.output/public",
+    "binding": "ASSETS"
+  },
+  "routes": [
+    {
+      "pattern": "portfolio.zict-tech.site",
+      "custom_domain": true
+    }
+  ],
+  "vars": {
+    "NUXT_PUBLIC_SITE_URL": "https://portfolio.zict-tech.site"
+  }
+}

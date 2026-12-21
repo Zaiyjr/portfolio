@@ -13,13 +13,20 @@ const monogram = computed(() => {
 })
 
 const links = computed(() => [
-  { to: localePath('/'), label: t('nav.home'), match: localePath('/') },
-  { to: `${localePath('/')}#work`, label: t('nav.work'), match: null },
-  { to: localePath('/contact'), label: t('nav.contact'), match: localePath('/contact') },
+  { id: 'home', to: localePath('/'), label: t('nav.home'), match: localePath('/') },
+  { id: 'work', to: `${localePath('/')}#work`, label: t('nav.work'), match: null },
+  { id: 'contact', to: localePath('/contact'), label: t('nav.contact'), match: localePath('/contact') },
 ])
 
-function isCurrent(match: string | null) {
-  return match !== null && (route.path === match || route.path === `${match}/`)
+function isCurrent(link: { id: string; match: string | null } | null) {
+  if (!link) return false
+  if (link.id === 'work') {
+    return route.hash === '#work' || route.path.includes('/work/')
+  }
+  if (link.id === 'home') {
+    return link.match !== null && (route.path === link.match || route.path === `${link.match}/`) && route.hash !== '#work'
+  }
+  return link.match !== null && (route.path === link.match || route.path === `${link.match}/`)
 }
 </script>
 
@@ -58,8 +65,8 @@ function isCurrent(match: string | null) {
               <NuxtLink
                 :to="link.to"
                 class="group inline-flex min-h-11 items-center text-sm font-medium transition-colors hover:text-signal"
-                :class="isCurrent(link.match) ? 'text-signal' : 'text-ink-muted'"
-                :aria-current="isCurrent(link.match) ? 'page' : undefined"
+                :class="isCurrent(link) ? 'text-signal' : 'text-ink-muted'"
+                :aria-current="isCurrent(link) ? 'page' : undefined"
               >
                 <span class="link-draw">{{ link.label }}</span>
               </NuxtLink>
@@ -77,8 +84,8 @@ function isCurrent(match: string | null) {
             <NuxtLink
               :to="link.to"
               class="inline-flex min-h-11 items-center text-xs font-medium"
-              :class="isCurrent(link.match) ? 'text-signal' : 'text-ink-muted'"
-              :aria-current="isCurrent(link.match) ? 'page' : undefined"
+              :class="isCurrent(link) ? 'text-signal' : 'text-ink-muted'"
+              :aria-current="isCurrent(link) ? 'page' : undefined"
             >
               {{ link.label }}
             </NuxtLink>

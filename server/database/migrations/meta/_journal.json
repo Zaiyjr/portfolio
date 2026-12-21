@@ -8,6 +8,20 @@
       "when": 1797532583479,
       "tag": "0000_numerous_caretaker",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1797860561893,
+      "tag": "0001_melted_the_hood",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1797860798555,
+      "tag": "0002_lonely_pandemic",
+      "breakpoints": true
     }
   ]
 }

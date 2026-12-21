@@ -1,5 +1,3 @@
-import type { ContactMessage } from './entities'
-
 /** Public API shapes: localized text is already resolved for the requested locale. */
 export interface ProjectSummaryDto {
   id: string
@@ -30,6 +28,16 @@ export interface AchievementDto {
   sortOrder: number
 }
 
+export interface TimelineEntryDto {
+  id: string
+  period: string
+  tag: string
+  title: string
+  description: string
+  images: string[]
+  sortOrder: number
+}
+
 export interface ProfileDto {
   name: string
   headline: string
@@ -39,8 +47,6 @@ export interface ProfileDto {
   linkedinUrl: string | null
   avatarUrl: string | null
 }
-
-export type ContactMessageDto = ContactMessage
 
 export interface ValidationIssueDto {
   path: string

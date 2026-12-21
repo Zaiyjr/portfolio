@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Achievement, ContactMessage, Project } from '~~/shared/types'
+import type { Achievement, Project, TimelineEntry } from '~~/shared/types'
 
 definePageMeta({ layout: 'admin' })
 
@@ -10,20 +10,19 @@ const requestFetch = useRequestFetch()
 const { data } = await useAsyncData(
   'admin-dashboard',
   async () => {
-    const [projects, achievements, messages] = await Promise.all([
+    const [projects, achievements, timeline] = await Promise.all([
       requestFetch<Project[]>('/api/admin/projects'),
       requestFetch<Achievement[]>('/api/admin/achievements'),
-      requestFetch<ContactMessage[]>('/api/admin/messages'),
+      requestFetch<TimelineEntry[]>('/api/admin/timeline'),
     ])
     return {
       projects: projects.length,
       published: projects.filter((project) => project.status === 'published').length,
       achievements: achievements.length,
-      messages: messages.length,
-      unread: messages.filter((message) => !message.readAt).length,
+      timeline: timeline.length,
     }
   },
-  { default: () => ({ projects: 0, published: 0, achievements: 0, messages: 0, unread: 0 }) },
+  { default: () => ({ projects: 0, published: 0, achievements: 0, timeline: 0 }) },
 )
 
 const cards = computed(() => [
@@ -42,11 +41,11 @@ const cards = computed(() => [
     detail: t('admin.nav.achievements'),
   },
   {
-    key: 'messages',
-    to: localePath('/admin/messages'),
-    title: t('admin.dashboard.messages'),
-    value: data.value.messages,
-    detail: t('admin.dashboard.unread', { count: data.value.unread }),
+    key: 'timeline',
+    to: localePath('/admin/timeline'),
+    title: t('admin.dashboard.timeline'),
+    value: data.value.timeline,
+    detail: t('admin.nav.timeline'),
   },
 ])
 

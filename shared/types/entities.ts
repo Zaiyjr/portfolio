@@ -1,4 +1,4 @@
-import type { AppLocale, LocalizedText } from '../utils/localized'
+import type { LocalizedText } from '../utils/localized'
 
 export type ProjectStatus = 'draft' | 'published'
 
@@ -44,13 +44,14 @@ export interface SiteProfile {
   updatedAt: string
 }
 
-export interface ContactMessage {
+export interface TimelineEntry {
   id: string
-  name: string
-  email: string
-  subject: string
-  message: string
-  locale: AppLocale
+  period: LocalizedText
+  tag: LocalizedText
+  title: LocalizedText
+  description: LocalizedText
+  images: string[]
+  sortOrder: number
   createdAt: string
-  readAt: string | null
+  updatedAt: string
 }

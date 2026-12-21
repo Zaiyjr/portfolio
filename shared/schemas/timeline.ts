@@ -12,12 +12,24 @@ const optionalLocalizedField = (max = 2000) =>
     en: z.string().trim().max(max),
   })
 
+const SAFE_IMAGE_SRC_RE = /^(?:https?:\/\/|\/|data:image\/(?:jpeg|jpg|png|webp|gif);base64,)/i
+
 export const timelineCreateSchema = z.object({
   period: localizedField(80),
   tag: localizedField(80),
   title: localizedField(200),
   description: optionalLocalizedField(2000).default({ lo: '', en: '' }),
-  images: z.array(z.string().trim().min(1).max(2_000_000)).max(6).default([]),
+  images: z
+    .array(
+      z
+        .string()
+        .trim()
+        .min(1)
+        .max(2_000_000)
+        .refine((val) => SAFE_IMAGE_SRC_RE.test(val), 'Invalid image URL or data URI'),
+    )
+    .max(6)
+    .default([]),
   sortOrder: z.number().int().min(0).max(9999).default(0),
 })
 

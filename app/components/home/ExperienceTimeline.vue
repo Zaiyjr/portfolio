@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
               >
                 <button
                   v-for="(img, imgIdx) in entry.images"
-                  :key="img.src"
+                  :key="`${entry.id}-${imgIdx}`"
                   type="button"
                   class="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-surface-muted text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                   @click="openImage(img.src, `${entry.title} — ${imgIdx + 1}`, img.enhance)"

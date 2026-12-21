@@ -102,7 +102,16 @@ async function onFilesSelected(event: Event) {
 
 function addImageUrl() {
   const url = form.imageUrlInput.trim()
-  if (!url || form.images.length >= 6) return
+  if (!url) return
+  if (form.images.length >= 6) {
+    error.value = 'Maximum 6 images allowed.'
+    return
+  }
+  if (!/^(?:https?:\/\/|\/)/i.test(url)) {
+    error.value = t('admin.form.errors.validation')
+    return
+  }
+  error.value = ''
   form.images.push(url)
   form.imageUrlInput = ''
 }
@@ -144,10 +153,13 @@ async function onSubmit() {
 async function onDelete(id: string) {
   if (pending.value) return
   pending.value = true
+  error.value = ''
   try {
     await $fetch(`/api/admin/timeline/${id}`, { method: 'DELETE' })
     await refresh()
     if (editingId.value === id) resetForm()
+  } catch {
+    error.value = t('admin.form.errors.generic')
   } finally {
     pending.value = false
   }

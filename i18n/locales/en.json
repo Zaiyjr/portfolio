@@ -130,7 +130,7 @@
       "projects": "Projects",
       "achievements": "Achievements",
       "profile": "Profile",
-      "messages": "Messages",
+      "timeline": "Timeline",
       "viewSite": "View site",
       "logout": "Log out"
     },
@@ -150,8 +150,7 @@
       "projects": "Projects",
       "published": "{count} published",
       "achievements": "Achievements",
-      "messages": "Messages",
-      "unread": "{count} unread",
+      "timeline": "Timeline",
       "manage": "Manage"
     },
     "projects": {
@@ -243,6 +242,6 @@
     "site": "Site",
     "elsewhere": "Elsewhere",
     "contact": "Contact",
-    "builtWith": "Built with Nuxt 4 · Drizzle · Cloudflare"
+    "builtWith": "Built by Zaiy_Junior.Dev"
   }
 }

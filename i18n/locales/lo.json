@@ -130,7 +130,7 @@
       "projects": "ໂຄງການ",
       "achievements": "ລາງວັນ",
       "profile": "ໂປຣໄຟລ໌",
-      "messages": "ຂໍ້ຄວາມ",
+      "timeline": "ປະສົບການ (Timeline)",
       "viewSite": "ເບິ່ງເວັບໄຊຕ໌",
       "logout": "ອອກຈາກລະບົບ"
     },
@@ -150,8 +150,7 @@
       "projects": "ໂຄງການ",
       "published": "{count} ເຜີຍແຜ່ແລ້ວ",
       "achievements": "ລາງວັນ",
-      "messages": "ຂໍ້ຄວາມ",
-      "unread": "{count} ຍັງບໍ່ອ່ານ",
+      "timeline": "ປະສົບການ (Timeline)",
       "manage": "ຈັດການ"
     },
     "projects": {
@@ -243,6 +242,6 @@
     "site": "ເວັບໄຊຕ໌",
     "elsewhere": "ບ່ອນອື່ນ",
     "contact": "ຕິດຕໍ່",
-    "builtWith": "ສ້າງດ້ວຍ Nuxt 4 · Drizzle · Cloudflare"
+    "builtWith": "ສ້າງໂດຍ Zaiy_Junior.Dev"
   }
 }

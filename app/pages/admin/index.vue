@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { Achievement, Project } from '~~/shared/types'
+import type { Achievement, Project, TimelineEntry } from '~~/shared/types'
 
 definePageMeta({ layout: 'admin' })
 
@@ -10,17 +10,19 @@ const requestFetch = useRequestFetch()
 const { data } = await useAsyncData(
   'admin-dashboard',
   async () => {
-    const [projects, achievements] = await Promise.all([
+    const [projects, achievements, timeline] = await Promise.all([
       requestFetch<Project[]>('/api/admin/projects'),
       requestFetch<Achievement[]>('/api/admin/achievements'),
+      requestFetch<TimelineEntry[]>('/api/admin/timeline'),
     ])
     return {
       projects: projects.length,
       published: projects.filter((project) => project.status === 'published').length,
       achievements: achievements.length,
+      timeline: timeline.length,
     }
   },
-  { default: () => ({ projects: 0, published: 0, achievements: 0 }) },
+  { default: () => ({ projects: 0, published: 0, achievements: 0, timeline: 0 }) },
 )
 
 const cards = computed(() => [
@@ -37,6 +39,13 @@ const cards = computed(() => [
     title: t('admin.dashboard.achievements'),
     value: data.value.achievements,
     detail: t('admin.nav.achievements'),
+  },
+  {
+    key: 'timeline',
+    to: localePath('/admin/timeline'),
+    title: t('admin.dashboard.timeline'),
+    value: data.value.timeline,
+    detail: t('admin.nav.timeline'),
   },
 ])
 
@@ -55,7 +64,7 @@ useSeoMeta({ title: () => t('admin.dashboard.title') })
       <p class="mt-3 text-ink-muted">{{ t('admin.dashboard.lead') }}</p>
     </header>
 
-    <ul class="mt-10 grid gap-px border-y border-rule bg-rule sm:grid-cols-2">
+    <ul class="mt-10 grid gap-px border-y border-rule bg-rule sm:grid-cols-3">
       <li v-for="card in cards" :key="card.key">
         <NuxtLink
           :to="card.to"

@@ -43,3 +43,15 @@ export interface SiteProfile {
   avatarUrl: string | null
   updatedAt: string
 }
+
+export interface TimelineEntry {
+  id: string
+  period: LocalizedText
+  tag: LocalizedText
+  title: LocalizedText
+  description: LocalizedText
+  images: string[]
+  sortOrder: number
+  createdAt: string
+  updatedAt: string
+}

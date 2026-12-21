@@ -28,6 +28,16 @@ export interface AchievementDto {
   sortOrder: number
 }
 
+export interface TimelineEntryDto {
+  id: string
+  period: string
+  tag: string
+  title: string
+  description: string
+  images: string[]
+  sortOrder: number
+}
+
 export interface ProfileDto {
   name: string
   headline: string

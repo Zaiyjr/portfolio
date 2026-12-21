@@ -70,9 +70,26 @@ export const siteProfile = sqliteTable('site_profile', {
     .$defaultFn(() => new Date().toISOString()),
 })
 
+export const timelineEntries = sqliteTable(
+  'timeline_entries',
+  {
+    id: text('id').primaryKey(),
+    period: text('period', { mode: 'json' }).$type<LocalizedText>().notNull(),
+    tag: text('tag', { mode: 'json' }).$type<LocalizedText>().notNull(),
+    title: text('title', { mode: 'json' }).$type<LocalizedText>().notNull(),
+    description: text('description', { mode: 'json' }).$type<LocalizedText>().notNull(),
+    images: text('images', { mode: 'json' }).$type<string[]>().notNull().default(emptyJsonArray),
+    sortOrder: integer('sort_order').notNull().default(0),
+    ...timestamps,
+  },
+  (table) => [index('timeline_entries_sort_order_idx').on(table.sortOrder)],
+)
+
 export type ProjectRow = typeof projects.$inferSelect
 export type NewProjectRow = typeof projects.$inferInsert
 export type AchievementRow = typeof achievements.$inferSelect
 export type NewAchievementRow = typeof achievements.$inferInsert
 export type SiteProfileRow = typeof siteProfile.$inferSelect
 export type NewSiteProfileRow = typeof siteProfile.$inferInsert
+export type TimelineEntryRow = typeof timelineEntries.$inferSelect
+export type NewTimelineEntryRow = typeof timelineEntries.$inferInsert

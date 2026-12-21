@@ -19,6 +19,7 @@ const tools: ToolItem[] = [
   { name: 'PostgreSQL', icon: 'logos:postgresql' },
   { name: 'Docker', icon: 'logos:docker-icon' },
   { name: 'Git', icon: 'logos:git-icon' },
+  { name: 'Github', icon: 'skill-icons:github-light'},
   { name: 'Antigravity IDE' },
 ]
 </script>

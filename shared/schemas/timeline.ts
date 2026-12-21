@@ -17,7 +17,7 @@ export const timelineCreateSchema = z.object({
   tag: localizedField(80),
   title: localizedField(200),
   description: optionalLocalizedField(2000).default({ lo: '', en: '' }),
-  images: z.array(z.string().trim().min(1).max(500)).max(6).default([]),
+  images: z.array(z.string().trim().min(1).max(2_000_000)).max(6).default([]),
   sortOrder: z.number().int().min(0).max(9999).default(0),
 })
 

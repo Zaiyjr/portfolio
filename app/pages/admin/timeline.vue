@@ -25,7 +25,8 @@ const form = reactive({
   titleEn: '',
   descriptionLo: '',
   descriptionEn: '',
-  imagesText: '',
+  images: [] as string[],
+  imageUrlInput: '',
   sortOrder: 0,
 })
 
@@ -39,7 +40,8 @@ function resetForm() {
   form.titleEn = ''
   form.descriptionLo = ''
   form.descriptionEn = ''
-  form.imagesText = ''
+  form.images = []
+  form.imageUrlInput = ''
   form.sortOrder = items.value.length
   error.value = ''
 }
@@ -54,9 +56,59 @@ function startEdit(item: TimelineEntry) {
   form.titleEn = item.title.en
   form.descriptionLo = item.description.lo
   form.descriptionEn = item.description.en
-  form.imagesText = item.images.join('\n')
+  form.images = [...item.images]
+  form.imageUrlInput = ''
   form.sortOrder = item.sortOrder
   error.value = ''
+}
+
+function compressImage(file: File, maxWidth = 1200, quality = 0.82): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onerror = () => reject(new Error('Failed to read file'))
+    reader.onload = () => {
+      const img = new Image()
+      img.onerror = () => reject(new Error('Invalid image'))
+      img.onload = () => {
+        const scale = img.width > maxWidth ? maxWidth / img.width : 1
+        const canvas = document.createElement('canvas')
+        canvas.width = Math.round(img.width * scale)
+        canvas.height = Math.round(img.height * scale)
+        const ctx = canvas.getContext('2d')
+        if (!ctx) return reject(new Error('Canvas unavailable'))
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height)
+        resolve(canvas.toDataURL('image/jpeg', quality))
+      }
+      img.src = String(reader.result)
+    }
+    reader.readAsDataURL(file)
+  })
+}
+
+async function onFilesSelected(event: Event) {
+  const input = event.target as HTMLInputElement
+  const files = Array.from(input.files ?? [])
+  for (const file of files) {
+    if (form.images.length >= 6) break
+    try {
+      const dataUrl = await compressImage(file)
+      form.images.push(dataUrl)
+    } catch {
+      error.value = t('admin.form.errors.generic')
+    }
+  }
+  input.value = ''
+}
+
+function addImageUrl() {
+  const url = form.imageUrlInput.trim()
+  if (!url || form.images.length >= 6) return
+  form.images.push(url)
+  form.imageUrlInput = ''
+}
+
+function removeImage(index: number) {
+  form.images.splice(index, 1)
 }
 
 async function onSubmit() {
@@ -64,17 +116,12 @@ async function onSubmit() {
   pending.value = true
   error.value = ''
 
-  const images = form.imagesText
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean)
-
   const body = {
     period: { lo: form.periodLo.trim(), en: form.periodEn.trim() },
     tag: { lo: form.tagLo.trim(), en: form.tagEn.trim() },
     title: { lo: form.titleLo.trim(), en: form.titleEn.trim() },
     description: { lo: form.descriptionLo.trim(), en: form.descriptionEn.trim() },
-    images,
+    images: form.images,
     sortOrder: Number(form.sortOrder) || 0,
   }
 
@@ -168,9 +215,44 @@ useSeoMeta({ title: () => t('admin.nav.timeline') })
       </div>
 
       <div class="grid gap-4 sm:grid-cols-[minmax(0,1fr)_8rem]">
-        <div>
-          <label for="tl-images" class="field-label">Image URLs (1 per line)</label>
-          <textarea id="tl-images" v-model="form.imagesText" rows="2" placeholder="https://..." class="field-input mt-1.5 font-mono text-xs" />
+        <div class="space-y-3">
+          <label for="tl-file" class="field-label">Images (Pick from device or paste URL, max 6)</label>
+          <div class="flex flex-wrap items-center gap-2">
+            <input
+              id="tl-file"
+              type="file"
+              accept="image/*"
+              multiple
+              :disabled="form.images.length >= 6"
+              class="block text-xs text-ink-muted file:mr-3 file:cursor-pointer file:rounded-full file:border-0 file:bg-signal file:px-4 file:py-2 file:text-xs file:font-semibold file:text-page hover:file:bg-signal-strong"
+              @change="onFilesSelected"
+            >
+          </div>
+          <div class="flex gap-2">
+            <input
+              v-model="form.imageUrlInput"
+              type="url"
+              placeholder="Or paste image URL (https://...)"
+              class="field-input font-mono text-xs"
+              @keydown.enter.prevent="addImageUrl"
+            >
+            <button type="button" class="btn btn-secondary shrink-0 px-3 text-xs" @click="addImageUrl">
+              Add URL
+            </button>
+          </div>
+          <div v-if="form.images.length" class="grid grid-cols-3 gap-2 pt-1 sm:grid-cols-6">
+            <div v-for="(src, idx) in form.images" :key="idx" class="relative overflow-hidden rounded-lg bg-surface-muted">
+              <img :src="src" alt="" class="aspect-square w-full object-cover">
+              <button
+                type="button"
+                aria-label="Remove image"
+                class="absolute right-1 top-1 flex size-6 cursor-pointer items-center justify-center rounded-full bg-page/85 text-xs text-ink hover:bg-danger"
+                @click="removeImage(idx)"
+              >
+                &times;
+              </button>
+            </div>
+          </div>
         </div>
         <div>
           <label for="tl-order" class="field-label">Sort Order</label>

@@ -13,7 +13,7 @@ const links = computed(() => [
   { to: localePath('/admin/projects'), label: t('admin.nav.projects'), index: '02', exact: false },
   { to: localePath('/admin/achievements'), label: t('admin.nav.achievements'), index: '03', exact: false },
   { to: localePath('/admin/profile'), label: t('admin.nav.profile'), index: '04', exact: false },
-  { to: localePath('/admin/messages'), label: t('admin.nav.messages'), index: '05', exact: false },
+  { to: localePath('/admin/timeline'), label: t('admin.nav.timeline'), index: '05', exact: false },
 ])
 
 function isActive(to: string, exact: boolean) {

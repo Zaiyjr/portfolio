@@ -1,7 +1,7 @@
 import { sql } from 'drizzle-orm'
 import { index, integer, sqliteTable, text } from 'drizzle-orm/sqlite-core'
 import type { ProjectStatus } from '../../shared/types/entities'
-import type { AppLocale, LocalizedText } from '../../shared/utils/localized'
+import type { LocalizedText } from '../../shared/utils/localized'
 
 const emptyJsonArray = sql`'[]'`
 
@@ -70,31 +70,9 @@ export const siteProfile = sqliteTable('site_profile', {
     .$defaultFn(() => new Date().toISOString()),
 })
 
-export const messages = sqliteTable(
-  'messages',
-  {
-    id: text('id').primaryKey(),
-    name: text('name').notNull(),
-    email: text('email').notNull(),
-    subject: text('subject').notNull(),
-    message: text('message').notNull(),
-    locale: text('locale').$type<AppLocale>().notNull().default('lo'),
-    createdAt: text('created_at')
-      .notNull()
-      .$defaultFn(() => new Date().toISOString()),
-    readAt: text('read_at'),
-  },
-  (table) => [
-    index('messages_created_at_idx').on(table.createdAt),
-    index('messages_read_at_idx').on(table.readAt),
-  ],
-)
-
 export type ProjectRow = typeof projects.$inferSelect
 export type NewProjectRow = typeof projects.$inferInsert
 export type AchievementRow = typeof achievements.$inferSelect
 export type NewAchievementRow = typeof achievements.$inferInsert
 export type SiteProfileRow = typeof siteProfile.$inferSelect
 export type NewSiteProfileRow = typeof siteProfile.$inferInsert
-export type MessageRow = typeof messages.$inferSelect
-export type NewMessageRow = typeof messages.$inferInsert
